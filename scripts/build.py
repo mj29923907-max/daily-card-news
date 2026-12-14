@@ -117,6 +117,8 @@ def collect(fetcher=fetch, now=None):
         topic_major[cat] = [it for it in safe(fetcher, GN_TOPIC.format(topic), f"gn:{topic}") if is_yna(it)] if topic else []
     # 연합뉴스 분야별 RSS
     yna = {cat: safe(fetcher, YNA.format(slug), f"yna:{slug}") for cat, slug, _ in CATEGORIES}
+    sample = next((x for v in yna.values() for x in v), None)
+    LOG["yna_desc_sample"] = (sample or {}).get("desc", "")[:80]
 
     def guess_cat(it):
         k = key_of(it["title"])
@@ -202,139 +204,202 @@ def title_size(text):
 
 
 
+def short(text, n):
+    return text if len(text) <= n else text[: n - 1].rstrip() + "…"
+
+
 def render(items, now):
     esc = html.escape
     date_label = f"{now.year}년 {now.month}월 {now.day}일 ({WEEKDAYS[now.weekday()]})"
-    short_date = f"{now.month}월 {now.day}일 {WEEKDAYS[now.weekday()]}요일"
-    total = len(items) + 1
-    lis = "".join(f"<li><b>{esc(it['cat'])}</b> {esc(split_title(it['title'])[1])}</li>" for it in items[:6])
-    if len(items) > 6:
-        lis += f'<li class="more">외 {len(items) - 6}개 뉴스</li>'
+    eyebrow = f"{now.month:02d}.{now.day:02d} {'MON TUE WED THU FRI SAT SUN'.split()[now.weekday()]}"
+    total = len(items) + 2
+    nexts = [f"{it['cat']} 뉴스" for it in items] + ["오늘의 마무리"]
+
+    def foot(right, i):
+        return (f'<div class="foot"><span><b>{BRAND}</b> · 출처 연합뉴스</span>'
+                f'<span class="go" data-go="{i}">{esc(right)} <i>→</i></span></div>')
+
+    lis = "".join(
+        f"<li><em>{n:02d}</em><b>{esc(it['cat'])}</b><span>{esc(split_title(it['title'])[1])}</span></li>"
+        for n, it in enumerate(items[:5], 1))
+    more = f'<p class="more">+ {len(items) - 5}개 더</p>' if len(items) > 5 else ""
     cards = [f'''<article class="card cover">
   <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / {total}</span></div>
   <div class="body">
-    <h3 class="t-l">{esc(short_date)},<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 {len(items)}가지</mark></h3>
-    <ol class="toc">{lis}</ol>
-    <p class="next" style="cursor:pointer">넘겨서 확인하기 <b>→</b></p>
+    <p class="eyebrow">{esc(eyebrow)}</p>
+    <h3 class="t-xl">오늘 꼭 알아야 할<br><mark>뉴스 {len(items)}가지</mark></h3>
+    <ol class="toc">{lis}</ol>{more}
+    <p class="cta" data-go="1">넘겨서 확인하기 <i>→</i></p>
   </div>
-  <div class="foot"><span><b>{BRAND}</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
+  {foot("첫 번째 뉴스", 1)}
 </article>''']
     for i, it in enumerate(items, 2):
         label, rest = split_title(it["title"])
         pill = f"{it['cat']} · {label}" if label else it["cat"]
-        desc = it.get("desc") or ""
-        if len(desc) > 95:
-            desc = desc[:95].rsplit(" ", 1)[0] + "…"
-        desc_html = f'<p class="desc">{esc(desc)}</p>' if desc else ""
+        desc = short(it.get("desc") or "", 90)
         when = ago(it["when"], now)
-        cards.append(f'''<a class="card" href="{esc(it["link"])}" target="_blank" rel="noopener">
+        meta = "연합뉴스" + (f" · {when}" if when else "")
+        cards.append(f'''<article class="card">
   <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
   <div class="body">
     <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
-    {desc_html}
-    <p class="next">기사 원문 보기 <b>→</b></p>
+    {f'<p class="desc">{esc(desc)}</p>' if desc else ""}
+    <p class="meta">{esc(meta)}</p>
+    <a class="cta" href="{esc(it["link"])}" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
   </div>
-  <div class="foot"><span><b>{BRAND}</b> · {esc(it["cat"])}{" · " + esc(when) if when else ""}</span><span>출처 연합뉴스</span></div>
-</a>''')
+  {foot("다음 · " + nexts[i - 1], i)}
+</article>''')
+    cards.append(f'''<article class="card end">
+  <div class="top"><span class="pill">오늘은 여기까지</span><span class="cnt">{total} / {total}</span></div>
+  <div class="body">
+    <p class="eyebrow">SEE YOU TOMORROW</p>
+    <h3 class="t-xl">내일 아침<br><mark>8시 30분</mark>에<br>또 만나요</h3>
+    <p class="desc">매일 아침 연합뉴스 주요 뉴스 {len(items)}개를 카드뉴스로 정리해 드려요.</p>
+    <div class="ends"><span class="cta" data-go="0">처음으로 <i>↺</i></span><a class="cta ghost" href="archive/">지난 카드뉴스 <i>→</i></a></div>
+  </div>
+  <div class="foot"><span><b>{BRAND}</b> · 출처 연합뉴스</span><span>{esc(date_label)}</span></div>
+</article>''')
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 카드뉴스 · {esc(date_label)}</title>
-<meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 12개를 카드뉴스로">
+<meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 {len(items)}개를 카드뉴스로">
+<meta name="theme-color" content="#eeebe5">
+<meta property="og:title" content="오늘의 카드뉴스 · {esc(date_label)}">
+<meta property="og:description" content="{esc(" / ".join(short(split_title(it["title"])[1], 30) for it in items[:3]))}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}}
+:root{{--page:#eeebe5;--card:#fdf5e4;--ink:#141414;--muted:#6a6358;--line:#141414;--accent:#f4511e;--hl:#ffe14d}}
 *{{box-sizing:border-box}}
-body{{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}}
-header{{max-width:520px;margin:0 auto;padding:36px 20px 4px}}
-h1{{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}}
-header p{{margin:0;color:var(--muted);font-size:15px}}
-main{{padding:18px 0 8px}}
-.viewer{{position:relative;width:min(100vw - 40px,480px);margin:0 auto}}
-.deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}}
+html,body{{margin:0}}
+body{{background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}}
+header{{width:min(100vw - 40px,460px);margin:0 auto;padding:28px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}}
+h1{{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0}}
+header p{{margin:4px 0 0;color:var(--muted);font-size:13px}}
+.badge{{flex:none;font-size:12px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:5px 10px}}
+main{{flex:1}}
+.viewer{{position:relative;width:min(100vw - 40px,460px);margin:0 auto}}
+.deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -28px rgba(60,40,10,.45);cursor:grab}}
+.deck.drag{{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}}
 .deck::-webkit-scrollbar{{display:none}}
-.arrow{{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center;z-index:2}}
-.arrow:disabled{{opacity:.25;cursor:default}}
-.prev{{left:-64px}}.next-btn{{right:-64px}}
-@media (max-width:640px){{.arrow{{display:none}}}}
-.dots{{display:flex;justify-content:center;gap:6px;margin:16px 0 0}}
-.dots button{{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#c9c3b8;cursor:pointer;transition:width .2s,background .2s}}
-.dots button.on{{width:22px;background:var(--accent)}}
-.hint{{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}}
-.card{{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:8% 8% 6%;container-type:inline-size}}
-a.card:hover .next{{text-decoration:underline}}
+.card{{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);display:flex;flex-direction:column;padding:8.5% 8.5% 6.5%;container-type:inline-size;user-select:none}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
-.pill{{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.cnt{{font-size:13px;font-weight:600;color:var(--muted)}}
-.body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}}
-h3{{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}}
-.t-xl{{font-size:clamp(28px,10.5cqi,38px)}}
-.t-l{{font-size:clamp(25px,9cqi,33px)}}
-.t-m{{font-size:clamp(22px,7.8cqi,28px)}}
-.t-s{{font-size:clamp(19px,6.6cqi,24px)}}
-mark{{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
-.desc{{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
-.next{{margin:2px 0 0;font-weight:700;font-size:14px}}
-.next b{{color:var(--accent);margin-left:6px}}
-.toc{{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.55}}
-.toc li{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
-.toc .more{{list-style:none;margin-left:-20px}}
-.toc b{{color:var(--ink);margin-right:3px}}
-.foot{{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}}
+.pill{{background:var(--accent);color:#fff;font-weight:700;font-size:clamp(11px,3cqi,13px);padding:.5em 1em;border-radius:999px;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.cnt{{font-size:clamp(11px,3cqi,13px);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}}
+.body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3.6cqi,16px);min-height:0}}
+.eyebrow{{margin:0;font-size:clamp(11px,3.2cqi,14px);font-weight:800;letter-spacing:.12em;color:var(--accent)}}
+h3{{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.24;word-break:keep-all;overflow-wrap:anywhere}}
+.t-xl{{font-size:clamp(28px,10.4cqi,42px)}}
+.t-l{{font-size:clamp(25px,9cqi,37px)}}
+.t-m{{font-size:clamp(22px,7.8cqi,32px)}}
+.t-s{{font-size:clamp(19px,6.8cqi,27px)}}
+mark{{color:inherit;background:linear-gradient(transparent 56%,var(--hl) 56%,var(--hl) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.desc{{margin:0;color:var(--muted);font-size:clamp(13px,3.7cqi,16px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+.meta{{margin:0;color:var(--muted);font-size:clamp(12px,3.4cqi,14px)}}
+.cta{{align-self:flex-start;margin-top:4px;font-size:clamp(13px,3.6cqi,15px);font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1.5px solid transparent}}
+.cta:hover{{border-color:var(--ink)}}
+.cta i,.go i{{font-style:normal;color:var(--accent);margin-left:.4em}}
+.cta.ghost{{color:var(--muted)}}
+.ends{{display:flex;gap:22px}}
+.toc{{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:clamp(5px,1.8cqi,8px);font-size:clamp(12px,3.4cqi,14px)}}
+.toc li{{display:flex;gap:8px;align-items:baseline;min-width:0}}
+.toc em{{font-style:normal;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}}
+.toc b{{flex:none;font-weight:700}}
+.toc span{{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.more{{margin:-4px 0 0;font-size:clamp(12px,3.2cqi,13px);color:var(--muted)}}
+.foot{{border-top:1.5px solid var(--line);padding-top:clamp(10px,3cqi,14px);display:flex;justify-content:space-between;gap:10px;font-size:clamp(10.5px,2.9cqi,12px);color:var(--muted)}}
 .foot b{{color:var(--ink)}}
-footer{{max-width:520px;margin:0 auto;padding:24px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}}
+.go{{color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap}}
+.arrow{{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transition:opacity .2s,transform .15s}}
+.arrow:hover{{transform:scale(1.06)}}
+.arrow:disabled{{opacity:0;pointer-events:none}}
+.prev{{left:-70px}}.nxt{{right:-70px}}
+@media (max-width:640px){{.arrow{{display:none}}}}
+.bar{{display:flex;gap:4px;margin:16px auto 0;width:min(100vw - 40px,460px)}}
+.bar button{{flex:1;height:4px;padding:0;border:0;border-radius:2px;background:#d8d2c7;cursor:pointer}}
+.bar button.on{{background:var(--accent)}}
+.bar button.seen{{background:#b9b1a4}}
+.hint{{text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 0}}
+footer{{width:min(100vw - 40px,460px);margin:0 auto;padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;line-height:1.7;text-align:center}}
 footer a{{color:inherit}}
 </style>
 </head>
 <body>
 <header>
-  <span class="pill">☀️ 매일 아침 8시 30분 업데이트</span>
-  <h1>오늘의 카드뉴스</h1>
-  <p>{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 연합뉴스 주요 뉴스 {len(items)}개</p>
+  <div><h1>오늘의 카드뉴스</h1><p>{esc(date_label)} · {now.strftime("%H:%M")} 업데이트</p></div>
+  <span class="badge">매일 08:30</span>
 </header>
 <main>
 <div class="viewer">
-  <button class="arrow prev" aria-label="이전 뉴스">←</button>
+  <button class="arrow prev" aria-label="이전 카드">←</button>
   <div class="deck" id="deck">{"".join(cards)}</div>
-  <button class="arrow next-btn" aria-label="다음 뉴스">→</button>
+  <button class="arrow nxt" aria-label="다음 카드">→</button>
 </div>
-<div class="dots" id="dots"></div>
-<p class="hint">옆으로 밀거나 ← → 키로 넘겨 보세요</p>
+<div class="bar" id="bar"></div>
+<p class="hint">옆으로 밀어서 넘겨 보세요</p>
 </main>
 <footer>
-  카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
-  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="archive/">지난 카드뉴스</a>
+  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다.<br><a href="archive/">지난 카드뉴스</a>
 </footer>
 <script>
 (() => {{
-  const deck = document.getElementById("deck"), dotsEl = document.getElementById("dots");
-  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".next-btn");
-  const dots = cards.map((_, i) => {{
+  const deck = document.getElementById("deck"), bar = document.getElementById("bar");
+  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".nxt");
+  const hint = document.querySelector(".hint");
+  if (matchMedia("(pointer:fine)").matches) hint.textContent = "← → 키, 화살표 버튼, 드래그로 넘겨 보세요";
+  const segs = cards.map((_, i) => {{
     const b = document.createElement("button");
     b.setAttribute("aria-label", (i + 1) + "번째 카드");
     b.onclick = () => go(i);
-    dotsEl.appendChild(b);
+    bar.appendChild(b);
     return b;
   }});
   const cur = () => Math.round(deck.scrollLeft / deck.clientWidth);
   const go = i => deck.scrollTo({{left: Math.max(0, Math.min(cards.length - 1, i)) * deck.clientWidth}});
+  let last = -1;
   const sync = () => {{
     const i = cur();
-    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    if (i === last) return;
+    last = i;
+    segs.forEach((d, j) => {{ d.classList.toggle("on", j === i); d.classList.toggle("seen", j < i); }});
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
-    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname);
+    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname + location.search);
   }};
   prev.onclick = () => go(cur() - 1);
   next.onclick = () => go(cur() + 1);
-  cards[0].querySelector(".next")?.addEventListener("click", () => go(1));
+  deck.addEventListener("click", e => {{
+    const t = e.target.closest("[data-go]");
+    if (t) go(+t.dataset.go);
+  }});
   deck.addEventListener("scroll", () => requestAnimationFrame(sync), {{passive: true}});
   document.addEventListener("keydown", e => {{
-    if (e.key === "ArrowRight") go(cur() + 1);
-    if (e.key === "ArrowLeft") go(cur() - 1);
+    if (e.key === "ArrowRight") {{ e.preventDefault(); go(cur() + 1); }}
+    if (e.key === "ArrowLeft") {{ e.preventDefault(); go(cur() - 1); }}
   }});
+  // 마우스로 끌어서 넘기기
+  let x0 = null, s0 = 0, moved = false;
+  deck.addEventListener("pointerdown", e => {{
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    x0 = e.clientX; s0 = deck.scrollLeft; moved = false;
+  }});
+  addEventListener("pointermove", e => {{
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 5 && !moved) {{ moved = true; deck.classList.add("drag"); }}
+    if (moved) deck.scrollLeft = s0 - dx;
+  }});
+  addEventListener("pointerup", e => {{
+    if (x0 === null) return;
+    const dx = e.clientX - x0, i = Math.round(s0 / deck.clientWidth);
+    x0 = null;
+    if (!moved) return;
+    deck.classList.remove("drag");
+    go(Math.abs(dx) > deck.clientWidth * 0.15 ? i - Math.sign(dx) : i);
+  }});
+  deck.addEventListener("click", e => {{ if (moved) {{ e.preventDefault(); e.stopPropagation(); moved = false; }} }}, true);
   const start = parseInt(location.hash.slice(1), 10);
   if (start > 1) {{ deck.style.scrollBehavior = "auto"; go(start - 1); deck.style.scrollBehavior = ""; }}
   sync();
