@@ -10,14 +10,23 @@
 :root{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-header{max-width:1240px;margin:0 auto;padding:44px 24px 8px}
+header{max-width:520px;margin:0 auto;padding:36px 20px 4px}
 h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}
 header p{margin:0;color:var(--muted);font-size:15px}
-main{max-width:1240px;margin:0 auto;padding:18px 0 24px}
-.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:4px 24px 22px}
-@media (max-width:700px){.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}.card{flex:none;width:86vw}}
-.card{aspect-ratio:4/5;scroll-snap-align:center;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:28px 28px 20px;container-type:inline-size;transition:transform .15s,box-shadow .15s}
-a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
+main{padding:18px 0 8px}
+.viewer{position:relative;width:min(100vw - 40px,480px);margin:0 auto}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+.deck::-webkit-scrollbar{display:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center;z-index:2}
+.arrow:disabled{opacity:.25;cursor:default}
+.prev{left:-64px}.next-btn{right:-64px}
+@media (max-width:640px){.arrow{display:none}}
+.dots{display:flex;justify-content:center;gap:6px;margin:16px 0 0}
+.dots button{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#c9c3b8;cursor:pointer;transition:width .2s,background .2s}
+.dots button.on{width:22px;background:var(--accent)}
+.hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+.card{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:8% 8% 6%;container-type:inline-size}
+a.card:hover .next{text-decoration:underline}
 .top{display:flex;justify-content:space-between;align-items:center}
 .pill{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{font-size:13px;font-weight:600;color:var(--muted)}
@@ -37,7 +46,7 @@ mark{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,tran
 .toc b{color:var(--ink);margin-right:3px}
 .foot{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}
 .foot b{color:var(--ink)}
-footer{max-width:1240px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}
+footer{max-width:520px;margin:0 auto;padding:24px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
 footer a{color:inherit}
 </style>
 </head>
@@ -45,65 +54,67 @@ footer a{color:inherit}
 <header>
   <span class="pill">☀️ 매일 아침 8시 30분 업데이트</span>
   <h1>오늘의 카드뉴스</h1>
-  <p>2026년 12월 14일 (월) · 11:30 기준 · 연합뉴스 주요 뉴스 12개</p>
+  <p>2026년 12월 14일 (월) · 11:31 기준 · 연합뉴스 주요 뉴스 12개</p>
 </header>
 <main>
-<div class="deck"><article class="card cover">
+<div class="viewer">
+  <button class="arrow prev" aria-label="이전 뉴스">←</button>
+  <div class="deck" id="deck"><article class="card cover">
   <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / 13</span></div>
   <div class="body">
     <h3 class="t-l">12월 14일 월요일,<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 12가지</mark></h3>
-    <ol class="toc"><li><b>경제</b> 코스피, 1%대 반등해 5,100선 회복…코스닥 2%대↑</li><li><b>정치</b> &#x27;김포 지뢰 부상&#x27; 이주은 예비역 대위, 7년 만에 전상자 인정</li><li><b>경제</b> IBK증권, 선익시스템 목표가↓…&quot;내년은 역대 최대 실적 기대&quot;</li><li><b>사회</b> 李대통령 &quot;한국 주식시장 여전히 저평가…지금이 가장 저렴&quot;</li><li><b>국제</b> 엘살바도르 치안 스위스만큼 안전…주민 90% &quot;밤에 걸어도 안심&quot;</li><li><b>산업·IT</b> KAI, 항공기 개발 국제평가 최고등급 5회 연속 획득</li><li class="more">외 6개 뉴스</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
+    <ol class="toc"><li><b>경제</b> 소진공, 공정위 &#x27;소비자중심경영&#x27; 사업자로 신규 지정</li><li><b>정치</b> 경기교사노조 &quot;학교안전법 개정안 전면 재검토해야&quot;</li><li><b>경제</b> 코스피, 1%대 반등해 5,100선 회복…코스닥 2%대↑</li><li><b>사회</b> AI 성착취물 텔레그램방 &#x27;그놈&#x27;…전직 경찰관 징역 7년 구형</li><li><b>국제</b> 이스라엘 새 정부도 연일 가자 공습…천막촌 어린이 참변 속출</li><li><b>산업·IT</b> 농진청 개발 고항산화 검정콩 산업화…민간과 협업</li><li class="more">외 6개 뉴스</li></ol>
+    <p class="next" style="cursor:pointer">넘겨서 확인하기 <b>→</b></p>
   </div>
   <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwMDFySHRCNW1ra2s0MTdQM2NKa2RBMzRSMWxrZTNPUW51bG05eVZpcGI0UW1KRVdsbFVFU3lqSlBXUDd1YmVxZXZzZnFFcWt1WE5tanVVTmlaUjDSAWBBVV95cUxPOE9nY1g5WDh6a2xObS1rSG1nclBkazY4VFRYMXZRZTNjcUlNMDhSOGtPOWc3elZGcno2TWVZSTBVSkZWb2hzVzdCOGpKU0M0amVwcE83Y1ZJMnA5WHkwY18?oc=5" target="_blank" rel="noopener">
+</article><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFA4WXlUQ3BqdmR2M0E5dmIxX185SFR6WF9QUkFZaS1GNEZBM2tuUU03Tmt5VmdoNzdkZUlxS004aXVOaURkLWNSeDl5V1VZdFBTQzMxQU5kWDdYMjDSAWBBVV95cUxOVW5xZngwakVFYjBzdkFPSWhTSUhZYm9md2h6ejdzX3BfcnFVVmNYdndQdU9OcXlEYUt2R0Y1YmlRUkNvVmJ5RXBoV3lfLVdmMms5bldTRWJrV2pPREE1WGg?oc=5" target="_blank" rel="noopener">
   <div class="top"><span class="pill">경제</span><span class="cnt">2 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">소진공, 공정위 <mark>&#x27;소비자중심경영&#x27;</mark> 사업자로 신규 지정</h3>
+    
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214074800061" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">정치</span><span class="cnt">3 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">경기교사노조 <mark>&quot;학교안전법 개정안 전면 재검토해야&quot;</mark></h3>
+    <p class="desc">(수원=연합뉴스) 최해민 기자 = 경기교사노동조합이 국회 본회의 의결을 앞둔 &#x27;학교안전사고 예방 및 보상에 관한 법률&#x27;(학교안전법) 개정안에 대...</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 7분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwMDFySHRCNW1ra2s0MTdQM2NKa2RBMzRSMWxrZTNPUW51bG05eVZpcGI0UW1KRVdsbFVFU3lqSlBXUDd1YmVxZXZzZnFFcWt1WE5tanVVTmlaUjDSAWBBVV95cUxPOE9nY1g5WDh6a2xObS1rSG1nclBkazY4VFRYMXZRZTNjcUlNMDhSOGtPOWc3elZGcno2TWVZSTBVSkZWb2hzVzdCOGpKU0M0amVwcE83Y1ZJMnA5WHkwY18?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">경제</span><span class="cnt">4 / 13</span></div>
   <div class="body">
     <h3 class="t-l">코스피, <mark>1%대</mark> 반등해 5,100선 회복…코스닥 2%대↑</h3>
     
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
   <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214076400504" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">정치</span><span class="cnt">3 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>&#x27;김포 지뢰 부상&#x27;</mark> 이주은 예비역 대위, 7년 만에 전상자 인정</h3>
-    <p class="desc">(서울=연합뉴스) 전명훈 기자 = 2019년 8월 경기 김포 전방 지역에서 경계작전 중 지뢰 폭발로 왼쪽 발을 잃은 이주은 예비역 대위가 사건 ...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 10분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pZ0tMWEJYV0NVM0pGR2xneklRTExEc3ZwOGVCX0VrZWw2M1BVcXRYUUtXVzZfLWZGM0lTNGRJeGkyclRvLUVnVFR3QW9OVDY5UFd3R2JQUjE5U0XSAWBBVV95cUxQeS11SWhPb2dnTUlqTzM2enRVSVVnMUN0bWJGdFdTT1ZkZVVlRVdrLUdWZ0JPekVSZFNTWS1yTks3Ymd5eUQ5dmpEeUd4R0l2cXJMTGdfQlp1VVE0bHA1aEU?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">4 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">IBK증권, 선익시스템 목표가↓…<mark>&quot;내년은 역대 최대 실적 기대&quot;</mark></h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 3시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5VWTczZTllODVfenNKNDh1V19YQnluNXRoVXloNFFrY1pzRmVSdGZXYzdHd2FuazEteFpDZFR3YWZYT1UydW1KRGRuYktlWW9oNnFWczhTU1p0eDDSAWBBVV95cUxOalJuNXlmOHRDdHRxeS1vUEVvLUZaMUFjZktEUFJMQUtqYWhEXzJ3YnYtSFUyWWVZd3JxSzFzSV9rVkEzSEVXTS01Mm9mTXRTVWF2enRBaG40U0pmVzhlMlM?oc=5" target="_blank" rel="noopener">
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214077400051" target="_blank" rel="noopener">
   <div class="top"><span class="pill">사회</span><span class="cnt">5 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">李대통령 <mark>&quot;한국 주식시장 여전히 저평가…지금이 가장 저렴&quot;</mark></h3>
-    
+    <h3 class="t-l">AI 성착취물 텔레그램방 <mark>&#x27;그놈&#x27;</mark>…전직 경찰관 징역 7년 구형</h3>
+    <p class="desc">(부산=연합뉴스) 차근호 기자 = 인공지능(AI)을 이용해 지인 사진으로 성적 허위 영상물 수백 개를 만들고 아동 성 착취물 등 5천여개를 소지...</p>
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NaFJXRkxEZktmWkJMM3RCYmhnZ1VvZHVpUEJyMGVpdzA4UzRYT2s1czUtWWVBb2FRVVZ0SmxTUFpudEppRDRUd293ZUJTVzFTMExqa2ZacUFGWnfSAWBBVV95cUxQSVZWZDBjYVZxWkxQdHQyQy1MUkR3ai1mOFVHMzU3ZkVPVTFuV0U2b2xkQXk4QmlITXNEczk0VVJRM3RpaUI4Q1k1elRNcFp1Y1VuTURPaXpJZGFLZndzUHk?oc=5" target="_blank" rel="noopener">
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 3분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uTHozV3l6OV9zdzQyaDY0QUxTVUx2ZlpvY2FpaExmbEdXODJXTnZ6TEVPZ3ZCN1Rmel93QXZCdm9qY0d1eV9MZkZOdFBabTYzYmlXS3RKVFpPZXfSAWBBVV95cUxQWnFsQ0JHX0JOamEybjJvaGhKVXc2QXJyQzJFT0JKU2xYcmRjTEVmYzBmNkx5eXB1TXFHMENrdjNsMHZjSGdWaE5fcTd4TXZfQUtLSldYR1p5UHN4WDQwcjU?oc=5" target="_blank" rel="noopener">
   <div class="top"><span class="pill">국제</span><span class="cnt">6 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">엘살바도르 치안 스위스만큼 안전…주민 90% <mark>&quot;밤에 걸어도 안심&quot;</mark></h3>
+    <h3 class="t-l"><mark>이스라엘 새</mark> 정부도 연일 가자 공습…천막촌 어린이 참변 속출</h3>
     
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 7시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214079300003" target="_blank" rel="noopener">
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214079200055" target="_blank" rel="noopener">
   <div class="top"><span class="pill">산업·IT</span><span class="cnt">7 / 13</span></div>
   <div class="body">
-    <h3 class="t-l"><mark>KAI, 항공기</mark> 개발 국제평가 최고등급 5회 연속 획득</h3>
-    <p class="desc">(서울=연합뉴스) 최평천 기자 = 한국항공우주산업(KAI)은 항공기 개발 항공전자 부문에서 국제 평가 모델인 CMMI(Capability Mat...</p>
+    <h3 class="t-l"><mark>농진청 개발</mark> 고항산화 검정콩 산업화…민간과 협업</h3>
+    <p class="desc">(전주=연합뉴스) 임채두 기자 = 농촌진흥청은 ㈜풀무원 등과 협업해 국립식량과학원이 개발한 고항산화 검정콩 &#x27;소만&#x27;의 산업화 길을 열었다고 15...</p>
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 산업·IT · 7분 전</span><span>출처 연합뉴스</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 산업·IT · 6분 전</span><span>출처 연합뉴스</span></div>
 </a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LX0NlZFU1YUhUNk8zOVczZ25HUnpZSjlDTDR0aG83S0tqalc2a2hFczNJMnVWX2o5MWpHNlFJWFFPRHN0ZFY5S1ZzYm0xVVFsYjh6Uk5mZ29vZXfSAWBBVV95cUxOdWJNSUdTd1NiOGFzNHBtdFJTNHFPQ3Zqblh1WFRnYlNieU5iTnBBR3BGRjc5UHhpZGptOEpudnQ0VUxzUVBiYUVKNmdHU190UUJ4cXFYX2hkeWIyVWxuVUM?oc=5" target="_blank" rel="noopener">
   <div class="top"><span class="pill">문화 · 방송소식</span><span class="cnt">8 / 13</span></div>
   <div class="body">
@@ -112,51 +123,88 @@ footer a{color:inherit}
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
   <div class="foot"><span><b>@오늘의카드뉴스</b> · 문화 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkODMtR0toamoxbkFDdmI2cTl4bnQzZzctZ1dTbzRld3FVRER2RjdreU04bVo2YlBBXzAzdm1qdk9jalhlVTZLbmRFN3g1N1d0Q2JWVG40aE10T2vSAWBBVV95cUxPNGNMRG5MQkdzZFBKaEhZMlJTVFBrcEVHNkRYdUxXR3BVdmk4TlIzLXB1VHoxM0pZaGhkazN3N2tqS0xSVWljVktNZS1CZWhtMVh6RDRpV09tTzhwMVp2R2k?oc=5" target="_blank" rel="noopener">
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214073651007" target="_blank" rel="noopener">
   <div class="top"><span class="pill">스포츠</span><span class="cnt">9 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">빙속 임리원, 월드컵 4차 대회 여자 매스스타트 <mark>6위</mark></h3>
-    
+    <h3 class="t-l">키움, 자유계약선수 함덕주 <mark>2년</mark> 총액 12억원에 영입</h3>
+    <p class="desc">(서울=연합뉴스) 이대호 기자 = 프로야구 키움 히어로즈가 자유계약선수 왼팔 투수 함덕주를 영입했다.</p>
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 · 58분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214077200001" target="_blank" rel="noopener">
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 · 4분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214076400504" target="_blank" rel="noopener">
   <div class="top"><span class="pill">정치</span><span class="cnt">10 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">靑 <mark>&quot;조희대 탄핵에 대학가 의견 엇갈려…與 5당, 설득 노력해야&quot;</mark></h3>
-    <p class="desc">(서울=연합뉴스) 고동욱 기자 = 청와대는 14일 범여권의 조희대 대법원장 탄핵소추에 대학가 시국선언이 이어지는 것과 관련해 &quot;범여권 5당이 대...</p>
+    <h3 class="t-l"><mark>&#x27;김포 지뢰 부상&#x27;</mark> 이주은 예비역 대위, 7년 만에 전상자 인정</h3>
+    <p class="desc">(서울=연합뉴스) 전명훈 기자 = 2019년 8월 경기 김포 전방 지역에서 경계작전 중 지뢰 폭발로 왼쪽 발을 잃은 이주은 예비역 대위가 사건 ...</p>
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 12분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214076800051" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제 · 부산소식</span><span class="cnt">11 / 13</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 11분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pZ0tMWEJYV0NVM0pGR2xneklRTExEc3ZwOGVCX0VrZWw2M1BVcXRYUUtXVzZfLWZGM0lTNGRJeGkyclRvLUVnVFR3QW9OVDY5UFd3R2JQUjE5U0XSAWBBVV95cUxQeS11SWhPb2dnTUlqTzM2enRVSVVnMUN0bWJGdFdTT1ZkZVVlRVdrLUdWZ0JPekVSZFNTWS1yTks3Ymd5eUQ5dmpEeUd4R0l2cXJMTGdfQlp1VVE0bHA1aEU?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">경제</span><span class="cnt">11 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">해운항만 창업플랫폼 <mark>&#x27;1876 부산&#x27;</mark> 성과공유회</h3>
-    <p class="desc">(부산=연합뉴스) ▲ 해운항만 창업플랫폼 &#x27;1876 부산&#x27; 성과공유회 = 부산항만공사는 지난 11일 부산항국제전시컨벤션센터에서 해운항만 창업지원...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 14분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214078200004" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">12 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>오세훈 시장</mark>, 서울시 안전관리위원회 주재…겨울철 대책 점검</h3>
-    <p class="desc">(서울=연합뉴스) 김준태 기자 = 오세훈 서울시장은 14일 서울시청 기획상황실에서 &#x27;서울시 안전관리위원회&#x27;를 주재했다.</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 8분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9aZm9hNEZJcXkzS3p0eWFoS3lubEpScmw4V2dIVF9DbFBDQTR2dV9XbnBqbFZDZ01Lbm5GR2JRSGtCdlBTdy1FLVllSkpKNEhTQmNFRWQ3dWllcHfSAWBBVV95cUxNNmV3ZkRKSmFIMFJaX0ZGcEZrYVpBZGx2bEViTUNoeGhOYVptdzRER3cyeUJSX05mSGdzaWhxV1Q5cnRHOWpyRHVTTGVMYXYtc1E4UlA0T0hBem5TOXE5WXA?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">13 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>&quot;美, &#x27;</mark>여행경보 상향&#x27; 위협하며 中에 미국인 수감자 석방 요구&quot;</h3>
+    <h3 class="t-l">IBK증권, 선익시스템 목표가↓…<mark>&quot;내년은 역대 최대 실적 기대&quot;</mark></h3>
     
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 5시간 전</span><span>출처 연합뉴스</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 3시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214080200052" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">사회</span><span class="cnt">12 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">창원서 퇴근하던 <mark>70대</mark> 치어 숨지게 한 50대 운전자 입건</h3>
+    <p class="desc">(창원=연합뉴스) 박영민 기자 = 경남 창원서부경찰서는 도로를 건너던 70대 보행자를 차로 치어 숨지게 한 혐의(교통사고처리특례법상 치사)로 5...</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 3분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NaFJXRkxEZktmWkJMM3RCYmhnZ1VvZHVpUEJyMGVpdzA4UzRYT2s1czUtWWVBb2FRVVZ0SmxTUFpudEppRDRUd293ZUJTVzFTMExqa2ZacUFGWnfSAWBBVV95cUxQSVZWZDBjYVZxWkxQdHQyQy1MUkR3ai1mOFVHMzU3ZkVPVTFuV0U2b2xkQXk4QmlITXNEczk0VVJRM3RpaUI4Q1k1elRNcFp1Y1VuTURPaXpJZGFLZndzUHk?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">국제</span><span class="cnt">13 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">엘살바도르 치안 스위스만큼 안전…주민 90% <mark>&quot;밤에 걸어도 안심&quot;</mark></h3>
+    
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 7시간 전</span><span>출처 연합뉴스</span></div>
 </a></div>
+  <button class="arrow next-btn" aria-label="다음 뉴스">→</button>
+</div>
+<div class="dots" id="dots"></div>
+<p class="hint">옆으로 밀거나 ← → 키로 넘겨 보세요</p>
 </main>
 <footer>
   카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
   출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="./">지난 카드뉴스</a>
 </footer>
+<script>
+(() => {
+  const deck = document.getElementById("deck"), dotsEl = document.getElementById("dots");
+  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".next-btn");
+  const dots = cards.map((_, i) => {
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", (i + 1) + "번째 카드");
+    b.onclick = () => go(i);
+    dotsEl.appendChild(b);
+    return b;
+  });
+  const cur = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const go = i => deck.scrollTo({left: Math.max(0, Math.min(cards.length - 1, i)) * deck.clientWidth});
+  const sync = () => {
+    const i = cur();
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname);
+  };
+  prev.onclick = () => go(cur() - 1);
+  next.onclick = () => go(cur() + 1);
+  cards[0].querySelector(".next")?.addEventListener("click", () => go(1));
+  deck.addEventListener("scroll", () => requestAnimationFrame(sync), {passive: true});
+  document.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") go(cur() + 1);
+    if (e.key === "ArrowLeft") go(cur() - 1);
+  });
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start > 1) { deck.style.scrollBehavior = "auto"; go(start - 1); deck.style.scrollBehavior = ""; }
+  sync();
+})();
+</script>
 </body>
 </html>
