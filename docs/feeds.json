@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T11:36:16.883935+09:00",
+ "updated": "2026-12-14T11:37:51.884668+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
@@ -7,8 +7,8 @@
   "gn:NATION": 70,
   "gn:WORLD": 36,
   "gn:TECHNOLOGY": 59,
-  "gn:ENTERTAINMENT": 0,
-  "gn:SPORTS": 31,
+  "gn:ENTERTAINMENT": 63,
+  "gn:SPORTS": 28,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "▲ 공군과 CJ ENM이 공동 기획·제작한 다큐멘터리 '블랙이글스:BECOMING(비커밍)'이 오는 17일 오전 10시 tvN에서 방영된다고 공"
+  "yna_desc_sample": "("
  }
 }
