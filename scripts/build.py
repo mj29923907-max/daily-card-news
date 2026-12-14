@@ -197,10 +197,84 @@ def highlight(title):
         m = re.search(r"^(\S+\s\S+)", title)
     if not m:
         return esc(title)
+    s, e = mark_span(title, m)
+    return esc(title[:s]) + "<mark>" + esc(title[s:e]) + "</mark>" + esc(title[e:])
+
+
+def mark_span(title, m):
     s, e = m.span(1)
     while e > s + 1 and title[e - 1] in ",.…·:;":
         e -= 1
-    return esc(title[:s]) + "<mark>" + esc(title[s:e]) + "</mark>" + esc(title[e:])
+    return s, e
+
+
+def find_mark(title):
+    for pat in (r"([\"“‘'][^\"”’']{2,40}[\"”’'])",
+                r"(\S*\d[\d.,]*\s?[%％조억만원달러명건개배년월일시분위대]+\S*(?:\s\S*\d\S*)?)",
+                r"^(.{4,18}?)(?=[,…·:]|\s[-–]\s)", r"^(\S+\s\S+)"):
+        m = re.search(pat, title)
+        if m:
+            return mark_span(title, m)
+    return None
+
+
+def em_width(text):
+    """Rough rendered width in em (Pretendard, letter-spacing -0.045em)."""
+    w = 0.0
+    for ch in text:
+        if ch == " ":
+            w += 0.26
+        elif ord(ch) < 0x2000:
+            w += 0.58 if not ch.isupper() else 0.68
+        else:
+            w += 0.96
+    return w
+
+
+def split_two(title):
+    """Pick the break index that best balances two lines, preferring punctuation."""
+    best, best_cost = None, None
+    total = em_width(title)
+    for i, ch in enumerate(title):
+        if i < 2 or i > len(title) - 2:
+            continue
+        if ch == " ":
+            cut, nxt = i, i + 1
+        elif title[i - 1] == "…":
+            cut, nxt = i, i
+        else:
+            continue
+        a, b = title[:cut].rstrip(), title[nxt:].lstrip()
+        cost = max(em_width(a), em_width(b)) - total / 2
+        if title[i - 1] in "…,·":
+            cost -= 0.8  # 문장부호 뒤에서 끊는 쪽을 선호
+        if best_cost is None or cost < best_cost:
+            best, best_cost = (cut, nxt), cost
+    return best
+
+
+def two_line_title(title):
+    """Return (html, font-size in cqi) for a title rendered on exactly two lines."""
+    esc = html.escape
+    br = split_two(title)
+    if not br:
+        return highlight(title), 10.5
+    cut, nxt = br
+    lines = [(0, cut), (nxt, len(title))]
+    span = find_mark(title)
+    out = []
+    for a, b in lines:
+        seg = title[a:b].strip()
+        a2 = a + (len(title[a:b]) - len(title[a:b].lstrip()))
+        b2 = a2 + len(seg)
+        if span and span[0] < b2 and span[1] > a2:
+            s, e = max(span[0], a2), min(span[1], b2)
+            out.append(esc(title[a2:s]) + "<mark>" + esc(title[s:e]) + "</mark>" + esc(title[e:b2]))
+        else:
+            out.append(esc(seg))
+    widest = max(em_width(title[a:b].strip()) for a, b in lines)
+    size = max(5.6, min(11.5, 83 / max(widest, 1)))
+    return '<span class="ln">' + '</span><span class="ln">'.join(out) + "</span>", round(size, 2)
 
 
 def title_size(text):
@@ -264,6 +338,7 @@ def render(items, now):
 </article>''']
     for i, it in enumerate(items, 2):
         label, rest = split_title(it["title"])
+        thtml, tsize = two_line_title(rest)
         pill = f"{it['cat']} · {label}" if label else it["cat"]
         desc = short(it.get("desc") or "", 130)
         when = ago(it["when"], now)
@@ -271,7 +346,7 @@ def render(items, now):
         cards.append(f'''<article class="card">
   <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
   <div class="body">
-    <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
+    <h3 class="two" style="font-size:{tsize}cqi">{thtml}</h3>
     {f'<div class="sum"><span>요약</span><p>{esc(desc)}</p></div>' if desc else ""}
     <div class="row"><a class="btn" href="{esc(it["link"])}" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a><span class="meta">{esc(meta)}</span></div>
   </div>
@@ -325,6 +400,8 @@ main{{flex:1}}
 h3{{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.26;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}}
 .title{{font-weight:900;font-size:15cqi;line-height:1.05;letter-spacing:-.05em;background:linear-gradient(180deg,#6b2e2c,#2f1d1b);-webkit-background-clip:text;background-clip:text;color:transparent}}
 .title .sub{{display:block;margin-top:.32em;font-size:.5em;font-weight:800;letter-spacing:-.03em}}
+.two{{line-height:1.22}}
+.two .ln{{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.04em}}
 .t-xl{{font-size:clamp(28px,10.2cqi,41px)}}
 .t-l{{font-size:clamp(25px,8.9cqi,36px)}}
 .t-m{{font-size:clamp(22px,7.7cqi,31px)}}
