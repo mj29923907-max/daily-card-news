@@ -39,7 +39,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
 LOG = {}
 # 날씨·부고·인사·포토 같은 단신은 주요 뉴스에서 제외
-SKIP = re.compile(r"흐려|맑아|날씨|기온|최고 \d|비 소식|눈 소식|\[부고\]|\[인사\]|\[게시판\]|\[포토\]|\[그래픽\]|\[표\]|\[오늘의")
+SKIP = re.compile(r"흐려|맑아|날씨|기온|최고 \d|비 소식|눈 소식|\[부고\]|\[인사\]|\[게시판\]|\[포토\]|\[그래픽\]|\[표\]|\[오늘의|연합뉴스")
 
 
 def fetch(url):
@@ -64,6 +64,8 @@ def parse(xml_bytes):
         elif not source and re.search(r" - \S+$", title):
             title, source = title.rsplit(" - ", 1)
         desc = clean(it.findtext("description"))
+        desc = re.sub(r"^\([^)]{1,20}=연합뉴스\)\s*(?:[^=]{0,30}(?:기자|특파원)\s*=\s*)?", "", desc)
+        desc = re.sub(r"\s*(?:\.\.\.|…)$", "…", desc)
         if desc.startswith(title[:15]) or "news.google.com" in (it.findtext("link") or ""):
             desc = ""  # Google 뉴스 설명은 제목 반복이라 버림
         pub = it.findtext("pubDate")
@@ -104,7 +106,7 @@ def collect(fetcher=fetch, now=None):
 
     def take(it, cat):
         k = key_of(it["title"])
-        if k in seen or not fresh(it) or len(k) < 10 or SKIP.search(it["title"]) or len(picked) >= TOTAL:
+        if k in seen or not fresh(it) or len(k) < 10 or SKIP.search(it["title"]) or it.get("desc", "").startswith(("▲", "[")) or len(picked) >= TOTAL:
             return False
         seen.add(k)
         picked.append(dict(it, cat=cat, source=SOURCE_NAME))
