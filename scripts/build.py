@@ -27,7 +27,7 @@ GN_SEARCH = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
 
 # (분야, 연합뉴스 RSS, 같은 분야의 Google 뉴스 토픽)
 CATEGORIES = [
-    ("정치", "politics", "NATION"),
+    ("정치", "politics", None),
     ("경제", "economy", "BUSINESS"),
     ("사회", "society", "NATION"),
     ("국제", "international", "WORLD"),
@@ -38,6 +38,8 @@ CATEGORIES = [
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
 LOG = {}
+# 날씨·부고·인사·포토 같은 단신은 주요 뉴스에서 제외
+SKIP = re.compile(r"흐려|맑아|날씨|기온|최고 \d|비 소식|눈 소식|\[부고\]|\[인사\]|\[게시판\]|\[포토\]|\[그래픽\]|\[표\]|\[오늘의")
 
 
 def fetch(url):
@@ -102,7 +104,7 @@ def collect(fetcher=fetch, now=None):
 
     def take(it, cat):
         k = key_of(it["title"])
-        if k in seen or not fresh(it) or len(k) < 10 or len(picked) >= TOTAL:
+        if k in seen or not fresh(it) or len(k) < 10 or SKIP.search(it["title"]) or len(picked) >= TOTAL:
             return False
         seen.add(k)
         picked.append(dict(it, cat=cat, source=SOURCE_NAME))
@@ -112,7 +114,7 @@ def collect(fetcher=fetch, now=None):
     major = [it for it in safe(fetcher, GN_TOP, "gn:top") if is_yna(it)]
     topic_major = {}
     for cat, _, topic in CATEGORIES:
-        topic_major[cat] = [it for it in safe(fetcher, GN_TOPIC.format(topic), f"gn:{topic}") if is_yna(it)]
+        topic_major[cat] = [it for it in safe(fetcher, GN_TOPIC.format(topic), f"gn:{topic}") if is_yna(it)] if topic else []
     # 연합뉴스 분야별 RSS
     yna = {cat: safe(fetcher, YNA.format(slug), f"yna:{slug}") for cat, slug, _ in CATEGORIES}
 
