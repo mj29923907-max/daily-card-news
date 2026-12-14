@@ -4,480 +4,159 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 카드뉴스 · 2026년 12월 14일 (월)</title>
-<meta name="description" content="매일 아침 7시에 정리되는 오늘의 주요 뉴스 카드뉴스">
+<meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 12개를 카드뉴스로">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-header{max-width:1180px;margin:0 auto;padding:44px 24px 12px}
-header .pill{font-size:13px}
+header{max-width:1240px;margin:0 auto;padding:44px 24px 8px}
 h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}
 header p{margin:0;color:var(--muted);font-size:15px}
-nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(8px)}
-nav .in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
-nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}
-nav a:hover{background:var(--ink);color:var(--card)}
-main{max-width:1180px;margin:0 auto;padding-bottom:32px}
-section{padding:26px 0 0;scroll-margin-top:64px}
-h2{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 24px 14px}
-.deck{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 22px;scrollbar-width:thin}
-.card{flex:none;width:min(86vw,380px);aspect-ratio:4/5;scroll-snap-align:start;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:30px 30px 22px;container-type:inline-size;transition:transform .15s,box-shadow .15s}
+main{max-width:1240px;margin:0 auto;padding:18px 0 24px}
+.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:4px 24px 22px}
+@media (max-width:700px){.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}.card{flex:none;width:86vw}}
+.card{aspect-ratio:4/5;scroll-snap-align:center;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:28px 28px 20px;container-type:inline-size;transition:transform .15s,box-shadow .15s}
 a.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}
 .top{display:flex;justify-content:space-between;align-items:center}
 .pill{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cnt{font-size:13px;font-weight:600;color:var(--muted)}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
 h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
-.t-xl{font-size:clamp(28px,10cqi,38px)}
-.t-l{font-size:clamp(25px,8.6cqi,33px)}
-.t-m{font-size:clamp(22px,7.4cqi,28px)}
-.t-s{font-size:clamp(19px,6.2cqi,24px)}
+.t-xl{font-size:clamp(28px,10.5cqi,38px)}
+.t-l{font-size:clamp(25px,9cqi,33px)}
+.t-m{font-size:clamp(22px,7.8cqi,28px)}
+.t-s{font-size:clamp(19px,6.6cqi,24px)}
 mark{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.meta{margin:0;color:var(--muted);font-size:15px}
-.next{margin:4px 0 0;font-weight:700;font-size:14px}
+.desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.next{margin:2px 0 0;font-weight:700;font-size:14px}
 .next b{color:var(--accent);margin-left:6px}
-.toc{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.toc{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.55}
 .toc li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.toc .more{list-style:none;margin-left:-20px}
+.toc b{color:var(--ink);margin-right:3px}
 .foot{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}
-.foot span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
 .foot b{color:var(--ink)}
-footer{max-width:1180px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}
+footer{max-width:1240px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header>
-  <span class="pill">☀️ 매일 아침 7시 업데이트</span>
+  <span class="pill">☀️ 매일 아침 8시 30분 업데이트</span>
   <h1>오늘의 카드뉴스</h1>
-  <p>2026년 12월 14일 (월) · 11:24 기준 · 뉴스 42건 · 옆으로 넘겨 보세요</p>
+  <p>2026년 12월 14일 (월) · 11:27 기준 · 연합뉴스 주요 뉴스 12개</p>
 </header>
-<nav><div class="in"><a href="#top">주요 뉴스</a><a href="#nation">사회</a><a href="#business">경제</a><a href="#world">국제</a><a href="#tech">IT·과학</a><a href="#ent">연예·문화</a><a href="#sports">스포츠</a></div></nav>
 <main>
-<section id="top">
-  <h2>주요 뉴스</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 주요 뉴스</span><span class="cnt">1 / 7</span></div>
+<div class="deck"><article class="card cover">
+  <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / 13</span></div>
   <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>주요 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>국회 행안위, 한준호 인사청문보고서 여당 주도로 채택</li><li>유승민 &quot;딸 인천대 교수 채용 부정청탁 없었다‥정치 보복&quot;</li><li>대설특보 속 강원 산간 20~30㎝ 눈 쌓여···내일까지 폭설 이어져</li><li>트럼프 대통령, G20 앞두고 “이재명 대통령 만날 것…우리는 좋은 관계”</li></ol>
+    <h3 class="t-l">12월 14일 월요일,<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 12가지</mark></h3>
+    <ol class="toc"><li><b>국제</b> 아이젠코트, &#x27;네타냐후 지우기&#x27; 속도…거리에선 지지·반대 시위</li><li><b>경제</b> 롯데글로벌로지스, &#x27;소비자중심경영&#x27; 사업자로 재지정</li><li><b>정치</b> 李대통령 &quot;한국 주식시장 여전히 저평가…지금이 가장 저렴&quot;</li><li><b>경제</b> LH 공공임대주택 임대료 성실납부자에 신용점수 가점</li><li><b>사회</b> 홍익표 통일장관 후보자 청문회…논문표절·재산신고 의혹 검증</li><li><b>국제</b> G20에 젤렌스키 안부르고 푸틴 부른 트럼프…러 &quot;푸틴 화상 참석&quot;(종합2보)</li><li class="more">외 6개 뉴스</li></ol>
     <p class="next">넘겨서 확인하기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE9Zc1BvcEdYNEVIOTkzRUNWYmVRVjBScldlanZxcVJMel85RDJzWl9wUUpkLUIyQUxHNmJ4a1d5enRDME9odkR3UjlEQ0lYRGk2cGN1cHY4WXNvZ05HTHFCQVp6LTcwemd4OVFjUzJOdFJwU2F0?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스 · 속보</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>국회 행안위</mark>, 한준호 인사청문보고서 여당 주도로 채택</h3>
-    <p class="meta">한겨레 · 24분 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 1</span><span>출처 한겨레</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE12WS0wR2NTT2pXRGREU2FTWFd3VXdLUHdPUWVkQk5tWm40TjBuME1IRkUxcUhISGVWNUd6MFNmWUZWdXRudzhBMWJzSXlFTWVlVFp4cXFVOTlGWGZKaEdwM2hCY0h3NFZmMFk5Y3FYZko0QTNDVlNhT1R30gF6QVVfeXFMTUhWSlExV0N1NjdUMkFlb1JIM2tJZ3Vsd0dYUGNGQ2VnNjQwLUxCanc0UFVLZ1NKQW9ZZF9HSUxHZTVILWstd2ZhNzlxX0dwbnRrekJrOUNPUTU0VTZwM25xR2E3Y0U1eDd4Njc4YVl1VjRPWFZyVDRUQ1E?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">유승민 <mark>&quot;딸 인천대 교수 채용 부정청탁 없었다‥정치 보복&quot;</mark></h3>
-    <p class="meta">MBC 뉴스 · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 2</span><span>출처 MBC 뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE5GX1VMUmtUT0VmdjQ4Z1RadTB6ejdCS1FLemFFQ0V3MFphUWRtekpvdlhWZ09ucEZXVTVDS1BnQW10a2s2UFRRQWppRHh1dy00eDdXVG5ZYjE0dw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>대설특보 속</mark> 강원 산간 20~30㎝ 눈 쌓여···내일까지 폭설 이어져</h3>
-    <p class="meta">경향신문 · 38분 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 3</span><span>출처 경향신문</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMid0FVX3lxTE1oM0ZMdkJSbHpxX2RZSnBPRVMwY0JLQXRaWjgtbGt3eVlDVm5uRFB1dmI4X0p6RFl2UnBhQTJtVGtVb1NURnU5bHJCMzVUR25EdC1SM21IcFVsalo1MjlFVU9DMDdsVlBoeXMycFE5S2tONGp0UUZV0gF6QVVfeXFMTWlhSGhXeVFkS3Vicm9ZdmRBWkloT0xQWHMxdUhYNnB5YS1IbHlTZF94dWxvbEVUdEliNktsMWtjMERfaHZ6dUNBd1ZyeENFcW9XSmJNTnJPYUNUdjhnZU1mLW54UjhFTHhVOVVQaHdTZ19GS0MtT0lrclE?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m">트럼프 대통령, G20 앞두고 <mark>“이재명 대통령 만날 것…우리는 좋은 관계”</mark></h3>
-    <p class="meta">VOA 한국어 홈페이지 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 4</span><span>출처 VOA 한국어 홈페이지</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMidEFVX3lxTE5fTVB2NlZzU043aVFWc1JMM0ZhN1A2d3VLamc2TDdQV0RWS0xUNXh5WnpzeWRqQVhuWFdtWURDRkcwaEk5M1BwVVlWRVhPTTJfeGxXNUJLZ0g3XzhPZ3NEMHczSFd6QzJ6UnFrNG9CVUtnYXJp?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">조희대 탄핵·한준호 엄호, 직진하는 민주…국정 지지율 35% <mark>‘최저’</mark></h3>
-    <p class="meta">한겨레 · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 5</span><span>출처 한겨레</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMickFVX3lxTE1vSUFWSTBwM21hZDBlUHNMSTdhR1dvNGJtRnJnVTFPLUtyOURDWXZIU2g1MFJXM3FBTTQyOVdsa1ZMWGs2VUpObFY4a1VlTmhJbEtoQ0ZZQU9UTjJwWGtWUk9hMmhVTHY5NmM2MkVueVBWdw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">주요 뉴스</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>‘언론사 단전·단수’</mark> 이상민 내란혐의…오전 11시 대법 선고</h3>
-    <p class="meta">한겨레 · 4시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 주요 뉴스 6</span><span>출처 한겨레</span></div>
-</a></div>
-</section>
-<section id="nation">
-  <h2>사회</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 사회</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>사회 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>‘조희대 탄핵 반대’ 곽상언 “이 대통령, ‘노무현 추도사’대로 정치하셨나”</li><li>리얼미터 &quot;이 대통령 지지율 33.2%…3개월 만에 최저치 경신&quot;</li><li>‘최대 30cm’ 강원 산지 대설특보…이 시각 강원도</li><li>이 대통령, G20 참석차 美마이애미 도착‥첫 일정 동포간담회</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMidEFVX3lxTFBLMEJkSTJ1MS11U25uVHJOdTg1NHl4VDlPUmd6eFBydC13Z2gxblZyQzBMcFBJeEM2eXRGbXFremZJZTVWRDRobjl4UDhQdDdVeEtEcnBDcTBOZk54UUdWbHlIQ1hPQ0VsWmdQa0tMVF9qMzFI?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m"><mark>‘조희대 탄핵 반대’</mark> 곽상언 “이 대통령, ‘노무현 추도사’대로 정치하셨나”</h3>
-    <p class="meta">한겨레 · 13시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 1</span><span>출처 한겨레</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9rOWhGbVJ6RXdMOUJvUTk3RDZsNGpfOXRzZkJnUHZFZjliYVhHRjRSN2dJb1hnakEwZmVBMjgzbEZTMWhWSGdsMWJOWlh0QkVRLWxrTlJFMzJLeU9UbXVzSVlteG4xNGs?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">리얼미터 <mark>&quot;이 대통령 지지율 33.2%…3개월 만에 최저치 경신&quot;</mark></h3>
-    <p class="meta">연합뉴스TV · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 2</span><span>출처 연합뉴스TV</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE05LVR1UUYzaGJsUHRJcmdVZGkxLWdDOUR0NHFmWUJxMDRuYjVMTjZFMzg0MHZjckh0a1h6cHZLdWI5b05ZbjVlQUc3MEVXRjV2WjFCeWtwYmxxLVk?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>‘최대 30cm’</mark> 강원 산지 대설특보…이 시각 강원도</h3>
-    <p class="meta">KBS 뉴스 · 4시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 3</span><span>출처 KBS 뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiekFVX3lxTE9kdldRY3ZOSUQ5bndCc1BfUnlmOWJFTTNIbF9PNjhaV29aTVZpc3luNmhMTmEyNFJMWF96c1FuQXlYMXNVa1VhS3lFaWNvQnItVTZkUWVmZjVQS19CRmtib0JWZDhpYk9DcUNESk5DV2lQSVN6bm9oUzlR0gF6QVVfeXFMT3BsVEJONWVXc2Y5ZVcwaUF0SUtMb0dXM1ZTWHFCT05hRXlHM1laOUdiU21hVGtQTFBhOVRzbWh6UERfdVF5YThjZGdWTURGeHBMS1BieDVqVlZUM3VfcTkzeUEya2p3cmJHR1FJTGU5VXJpendyS1BJd0E?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>이 대통령</mark>, G20 참석차 美마이애미 도착‥첫 일정 동포간담회</h3>
-    <p class="meta">MBC 뉴스 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 4</span><span>출처 MBC 뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KVkZlUkEwRE5mRkhrNHRHU0RiakRtUERsdnA5Q0pxT0pJX09GWFhUV1dYWU9FZkNuMGd2cTBzSmZzVmtZelFIbmdzaVdwMk5DYkg4QVE0a3BPdw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>정년 65세로</mark> 늘리면 노후 지갑 두둑해진다…한은의 달라진 분석</h3>
-    <p class="meta">한국경제 · 3시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 5</span><span>출처 한국경제</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiaEFVX3lxTE1yUGtCcHRzN29BLUlPU2xBMFg5eWxOUlhOc3lQcjBURGpkd0VXN3hYT1RLbDdoU2pWUElaWFdMeDhfeVRPZFdwSGV3dnljYm9nSU5YdW5CZHl0M2U0VG8xbXRQem1JakEz?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">한지 유네스코 등재 기념 <mark>특별전…15일</mark> 전주 개막</h3>
-    <p class="meta">뉴스1 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 6</span><span>출처 뉴스1</span></div>
-</a></div>
-</section>
-<section id="business">
-  <h2>경제</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 경제</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>경제 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>서울 아파트값 하락 전환…강원 부동산 시장 ‘영향’</li><li>롯데글로벌로지스, &#x27;소비자중심경영&#x27; 사업자로 재지정</li><li>인하된 석유 최고가격 “주유소 가격에 신속 반영” 당부</li><li>코스피, 1%대 반등해 5,100선 회복…코스닥 2%대↑</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5IUEFTS3dCdGhCNlY5SXhJTVJuaHNJR1A5TTJHRmlRZGFOeWZobEZpN0EzdXVISmtsYXZfWC1YNHlQRFZmSTh0cUNrZVduRUtIcms4V1lXaUNDLWM?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">서울 아파트값 하락 전환…강원 부동산 시장 <mark>‘영향’</mark></h3>
-    <p class="meta">KBS 뉴스 · 13시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 1</span><span>출처 KBS 뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1saTM2ODlDVDZIQ0JpWHFDVHpfOHhmanNrUVFTUlhnVzB2bUphUjhBUE9VTEN0NDgyUm02SWFyczRNc2kwV3dGUF85RUhrOW9QYnVaTTNCYnFkTEXSAWBBVV95cUxPVU1jZ3RLLW1FTk5jQ2hKSFJLai1Pb2Fkc2ZJNW1TX3NaYVJpV0tFTTNOR0k1RWZNMnJ5WElYZWgzRDdhRmlNeTFUNlVjX0FTbjhHcGc3bnNoYkpiX19FODI?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">롯데글로벌로지스, <mark>&#x27;소비자중심경영&#x27;</mark> 사업자로 재지정</h3>
-    <p class="meta">연합뉴스 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 2</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMickFVX3lxTE1JLUk1VWRrYkY2OUNGY0l5ckdNb1hocXhjdjR6b2VYV1dHSHNuNGNFOUdxbDFfY3hBWG1HSlExZGhEVHc5Zk1hTXFQRzdBOEZuUWU0ZHRpSTZPc2hSQXY0U3JlMmEtV29WOG9HazBESW90UQ?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">인하된 석유 최고가격 <mark>“주유소 가격에 신속 반영”</mark> 당부</h3>
-    <p class="meta">산업통상부 · 18분 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 3</span><span>출처 산업통상부</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE8xbzNXOWJYcE1LRVFBbjAzVGhUUFZjWC1kb2t1WnBwdW10bVRnSlRTNVpKeTNkTTNTcVh3MWVtVHRnVlFOLWJOWlNRVFhVRzNPbWc?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">코스피, <mark>1%대</mark> 반등해 5,100선 회복…코스닥 2%대↑</h3>
-    <p class="meta">매일경제 마켓 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 4</span><span>출처 매일경제 마켓</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMia0FVX3lxTFBvdVZVdldLaXBESDdCVWxQeGFfaWlJVGlnZkFjY2JSYWpHSnFTOGVSU1ExTU9GazBvejFIVTlxR3llakZYQkx5em5tMlRBTEE0WmUwOHVCeE41XzZ5ZWsyd0JURGVzZlNFN1RB?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m">이 대통령 <mark>“한국 주식, 지금이 가장 싸게 살 수 있는 시점…역량 믿어 달라”</mark></h3>
-    <p class="meta">한겨레 · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 5</span><span>출처 한겨레</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiX0FVX3lxTE9rUUp0YXdsR1dmOFRMRXlndkZtdGhVMXRibzZWVU9vVVBCXzdwWGoyako4cVppZFJ3MEFLWmJoVDZzSHp4LS1zRDF3dDlWVW5qVlhISk5UUVdQZTNfTU1j?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>bhc, 필리핀 현지 3호점 개점</mark>…K치킨 브랜드 입지 강화</h3>
-    <p class="meta">뉴스1 · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 6</span><span>출처 뉴스1</span></div>
-</a></div>
-</section>
-<section id="world">
-  <h2>국제</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 국제</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>국제 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>아이젠코트, &#x27;네타냐후 지우기&#x27; 속도…거리에선 지지·반대 시위</li><li>中요리사 살해한 12세에…트럼프 “정신나간 폭력배, 합당 처벌 받아야”</li><li>’미중 무역휴전 연장’ 질문에 즉답 피한 트럼프…“시진핑과 좋은 관계“</li><li>1800명 사상 세르비아 대폭발… 그 뒤에 푸틴 있나</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
 </article><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZSVEzVEY5ci03U2wtTXh5T003dFhPd0ZFdXJGNmlRcmdCRC03eUVJZUdDbmt3M0Ezd3FLbWdfWE5lUGJoOVpHNzF4T0Fjb2FtakxaOFBZQVR5eHPSAWBBVV95cUxNYVAwaUMtaXRBQXJtdm9TakNWbk9YSHJ5NHRSMlBnTWxwdEJzRXVaUXdaMkk2Y3gxNVJyNmhxNXd1bjJSNVdSNDN6TUkyb004SDFXM3BZQWlQenZIRlVpdlI?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">2 / 7</span></div>
+  <div class="top"><span class="pill">국제</span><span class="cnt">2 / 13</span></div>
   <div class="body">
     <h3 class="t-l">아이젠코트, <mark>&#x27;네타냐후 지우기&#x27;</mark> 속도…거리에선 지지·반대 시위</h3>
-    <p class="meta">연합뉴스 · 11시간 전</p>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 1</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE1VWk14YlJTb2w1RlFLbmo5OTl6d05aWWYyVEw0bGFjQTloRWlrZ3E1YjhqVk04UmhmWDl5THlOWWo3ZWF1YmNVYkRtb1BGU1dmWWZkdUhwMU9uenRLdXF2dGtVQ0FJM0dkOUdTanVWNVJxOFXSAWZBVV95cUxNenZUQ3B2YzBLMXhvd1V4cWNRYjRhN2JYand3WWYtMWxpYm0xdEo1YXdGNDNJNlYwLWlXdWN3SHhuemdRbXZZZEs4allORUlUR3FkMnNuazQzbHhScVhsSUtCOE5ZZ3c?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">3 / 7</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 11시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1saTM2ODlDVDZIQ0JpWHFDVHpfOHhmanNrUVFTUlhnVzB2bUphUjhBUE9VTEN0NDgyUm02SWFyczRNc2kwV3dGUF85RUhrOW9QYnVaTTNCYnFkTEXSAWBBVV95cUxPVU1jZ3RLLW1FTk5jQ2hKSFJLai1Pb2Fkc2ZJNW1TX3NaYVJpV0tFTTNOR0k1RWZNMnJ5WElYZWgzRDdhRmlNeTFUNlVjX0FTbjhHcGc3bnNoYkpiX19FODI?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">경제</span><span class="cnt">3 / 13</span></div>
   <div class="body">
-    <h3 class="t-m">中요리사 살해한 12세에…트럼프 <mark>“정신나간 폭력배, 합당 처벌 받아야”</mark></h3>
-    <p class="meta">동아일보 · 17시간 전</p>
+    <h3 class="t-l">롯데글로벌로지스, <mark>&#x27;소비자중심경영&#x27;</mark> 사업자로 재지정</h3>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 2</span><span>출처 동아일보</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5lYmJBSUNBMGxicUplMndKaEZZUkJSVllYOWhoWWtvVnBLRUk0dTQ3VzhWT202SkZfbk1xUHYtUEgzNWdWVU1mY3pJS3BkX2xHeHhuVzRMalR5bGlqR3NhQlowb1g1U2M?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">4 / 7</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5VWTczZTllODVfenNKNDh1V19YQnluNXRoVXloNFFrY1pzRmVSdGZXYzdHd2FuazEteFpDZFR3YWZYT1UydW1KRGRuYktlWW9oNnFWczhTU1p0eDDSAWBBVV95cUxOalJuNXlmOHRDdHRxeS1vUEVvLUZaMUFjZktEUFJMQUtqYWhEXzJ3YnYtSFUyWWVZd3JxSzFzSV9rVkEzSEVXTS01Mm9mTXRTVWF2enRBaG40U0pmVzhlMlM?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">정치</span><span class="cnt">4 / 13</span></div>
   <div class="body">
-    <h3 class="t-m"><mark>’미중 무역휴전</mark> 연장’ 질문에 즉답 피한 트럼프…“시진핑과 좋은 관계“</h3>
-    <p class="meta">연합뉴스TV · 1시간 전</p>
+    <h3 class="t-l">李대통령 <mark>&quot;한국 주식시장 여전히 저평가…지금이 가장 저렴&quot;</mark></h3>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 3</span><span>출처 연합뉴스TV</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxPSFdsdlZ3ZUJZYlBCVF9XMEZISGhkQ2VTOTB6YWtDUHpibXBNUFJaa2NiMFB1dUgwdHFkeTR0d0t5ME94bTF1SlZvY1B6V2JyUlVVSTFQRFFPdHM2Z0xMeGF0U1dhbjRMOFBZUmwwSlF5QUIwR3FRcVFZMEZCaERGZ19MZkJzTFNTa0E?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">5 / 7</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ubGNpRlUteWNRRVJqRGNJc3dkZnpoOEEwVnVQY3c0bTAxdk9VbTN6cTJpUTVQZmxsb29Md05TeWFldFhVNFg2SzBKUWdBYXA0VmFSdkl5eUVZUzTSAWBBVV95cUxQT1o3WFNDMndjTzhaU2hfMjVOWUNWVS1Sd25wSC1hbDQ2YWdDUzU1ZzFzazd3R05MY2VZRjZ6VUo1alMzUjRXN0lta0F4cmUtbkhLMzUycVRic09oZkhfVDQ?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">경제</span><span class="cnt">5 / 13</span></div>
   <div class="body">
-    <h3 class="t-l"><mark>1800명</mark> 사상 세르비아 대폭발… 그 뒤에 푸틴 있나</h3>
-    <p class="meta">조선일보 · 10시간 전</p>
+    <h3 class="t-l"><mark>LH 공공임대주택</mark> 임대료 성실납부자에 신용점수 가점</h3>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 4</span><span>출처 조선일보</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMidkFVX3lxTE5mZDhGTV9HY3dCbnk5SGFSSktqajFfVVJVOEZHaHllRXZUYk1JNTJjZnpHNXNkUzRQckx4SEZEUWFib2ZIdkJZN0RmLWJCX1VESWVlYWtjcE0tTHNBSnFmNG1ZU0NUT2FDS29CcVlYeEQ0YlRva0HSAXZBVV95cUxQOVFPWHBPZGVqZ3hlUF9JOG9mcXFLd1B5eHZJTkFKUjh4Sm9YQUJ0SzBoOU94ampiS0hYTnNuVGxRUEo1YlE3Y3k0Qy1ZNWVodmtpQlZhanFNZDJUbnkycTlRLVdqSGxTTm8xU196eS0weDN0Tm1B?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">6 / 7</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IUW5yeVlibEJoNDc5bmV3ZGh5QzJCVk9EYnU5aHVaY2U4VEcycE1VaE56QXBDOVNRaDVnMG5iYlNlT1N1T25fU2M4N0dEUjVpQzJqQ1RYYlp2c2_SAWBBVV95cUxNektwUThaWTcwTklDempJbXM4OElSVzdVbWlLT2M1czRvZktMRVFuRUZVX2M2SVp6NHR5YzNtYUR3MXBOcGZWSzVkN2FrTW12bG5lSlhISzNVNmRNVzZHMTc?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">사회</span><span class="cnt">6 / 13</span></div>
   <div class="body">
-    <h3 class="t-l"><mark>中서북부 간쑤성서</mark> 규모 5.8 지진‥4급 비상대응 발령</h3>
-    <p class="meta">MBC 뉴스 · 2시간 전</p>
+    <h3 class="t-l"><mark>홍익표 통일장관 후보자 청문회</mark>…논문표절·재산신고 의혹 검증</h3>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 5</span><span>출처 MBC 뉴스</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 6시간 전</span><span>출처 연합뉴스</span></div>
 </a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VTlNKaDlVSUxZVHNTbUN2Z04xN2x3V0pNdVU1a1dnTlhBUFJhbVBlUUhDMW5UdzBHMmdZUnRZRWxlQk9PZU81NTU2eHl3SGI2bzMyZERudUMwUTjSAWBBVV95cUxQdnVDaEJ6T3ZnTHNjX29Cak41UEU5R2hXTFU4R3ZJUHNyR2JfVlB0U2lwNXk2dk1uQnJMRTRXOHlWVV9PNzlIaHdnTzl2dUFDcEdjREJGNlJ3Mk9vUTk2NTQ?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">7 / 7</span></div>
+  <div class="top"><span class="pill">국제</span><span class="cnt">7 / 13</span></div>
   <div class="body">
     <h3 class="t-m">G20에 젤렌스키 안부르고 푸틴 부른 트럼프…러 <mark>&quot;푸틴 화상 참석&quot;</mark>(종합2보)</h3>
-    <p class="meta">연합뉴스 · 14시간 전</p>
+    
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 6</span><span>출처 연합뉴스</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 14시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214058200030" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">산업·IT</span><span class="cnt">8 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">무신사 뷰티, 연말 결산 행사…올리브영 겨냥 <mark>&#x27;환승&#x27;</mark> 혜택도</h3>
+    <p class="desc">(서울=연합뉴스) 박예나 기자 = 무신사 뷰티는 오는 24일까지 연말 결산 행사인 &#x27;2026 무신사 뷰티 어워즈&#x27;와 CJ올리브영 고객을 겨냥한 ...</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 산업·IT · 9분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LX0NlZFU1YUhUNk8zOVczZ25HUnpZSjlDTDR0aG83S0tqalc2a2hFczNJMnVWX2o5MWpHNlFJWFFPRHN0ZFY5S1ZzYm0xVVFsYjh6Uk5mZ29vZXfSAWBBVV95cUxOdWJNSUdTd1NiOGFzNHBtdFJTNHFPQ3Zqblh1WFRnYlNieU5iTnBBR3BGRjc5UHhpZGptOEpudnQ0VUxzUVBiYUVKNmdHU190UUJ4cXFYX2hkeWIyVWxuVUM?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">문화 · 방송소식</span><span class="cnt">9 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">MBN 트로트 오디션 <mark>&#x27;무명전설2&#x27;</mark> 내년 1월 첫선</h3>
+    
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 문화 · 2시간 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBkODMtR0toamoxbkFDdmI2cTl4bnQzZzctZ1dTbzRld3FVRER2RjdreU04bVo2YlBBXzAzdm1qdk9jalhlVTZLbmRFN3g1N1d0Q2JWVG40aE10T2vSAWBBVV95cUxPNGNMRG5MQkdzZFBKaEhZMlJTVFBrcEVHNkRYdUxXR3BVdmk4TlIzLXB1VHoxM0pZaGhkazN3N2tqS0xSVWljVktNZS1CZWhtMVh6RDRpV09tTzhwMVp2R2k?oc=5" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">스포츠</span><span class="cnt">10 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">빙속 임리원, 월드컵 4차 대회 여자 매스스타트 <mark>6위</mark></h3>
+    
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 · 54분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214076400504" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">정치</span><span class="cnt">11 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l"><mark>&#x27;김포 지뢰 부상&#x27;</mark> 이주은 예비역 대위, 7년 만에 전상자 인정</h3>
+    <p class="desc">(서울=연합뉴스) 전명훈 기자 = 2019년 8월 경기 김포 전방 지역에서 경계작전 중 지뢰 폭발로 왼쪽 발을 잃은 이주은 예비역 대위가 사건 ...</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 7분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214078000008" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">경제 · 인사</span><span class="cnt">12 / 13</span></div>
+  <div class="body">
+    <h3 class="t-xl">NH헤지자산운용</h3>
+    <p class="desc">&amp;lt;승진&amp;gt;</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 8분 전</span><span>출처 연합뉴스</span></div>
+</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214077200001" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">사회</span><span class="cnt">13 / 13</span></div>
+  <div class="body">
+    <h3 class="t-l">靑 <mark>&quot;조희대 탄핵에 대학가 의견 엇갈려…與 5당, 설득 노력해야&quot;</mark></h3>
+    <p class="desc">(서울=연합뉴스) 고동욱 기자 = 청와대는 14일 범여권의 조희대 대법원장 탄핵소추에 대학가 시국선언이 이어지는 것과 관련해 &quot;범여권 5당이 대...</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 8분 전</span><span>출처 연합뉴스</span></div>
 </a></div>
-</section>
-<section id="tech">
-  <h2>IT·과학</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 IT·과학</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>IT·과학 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>이재용 아들은 중동 파병 자원, 딸은 美 구글 입사</li><li>삼성전자, HBM 맹추격…SK하이닉스와 격차 반년 새 37%p→9%p</li><li>텔레그램 믿고 썼는데…방산업체 소통방까지 우려</li><li>2028년까지 기다릴 수도 없고…삼성 매장 갔다가 &#x27;당황&#x27;</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxNRVF1ZVpRZ3ZVb0x2Mm9KMXZ4a0hJeTNLS3hLclQtYnBscWdYUVcyNy14Q1BncWtFa1l0dHQ4OGZ4cnJvbUozVm5VN25YSXZVQUdJdUsyemhKaEhmU2dmc0x4RW9aOVNVZi12NU45WVJkaGpOZnlFYV84ekp6SHhHdw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>이재용 아들은 중동 파병 자원</mark>, 딸은 美 구글 입사</h3>
-    <p class="meta">이데일리 · 12.12</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 1</span><span>출처 이데일리</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxPejRvYjBPaWpKaE9KM3dVMWdvbXBHcmtGdTJGRk1NZExrT0JDcVZUS21KQ1M0bmNCSm55ZnhYYUE2ME1zWkljRVNlTlZDaE1YeERZWDdTd2kxU010cmpMS1pVeHBsVW9jNmZaTGw0M0Qxd1pydWpZTWRJMzViYlZLeQ?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">삼성전자, HBM 맹추격…SK하이닉스와 격차 반년 새 <mark>37%p→9%p</mark></h3>
-    <p class="meta">이데일리 · 18시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 2</span><span>출처 이데일리</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTFBKM3ZHWGNKOWtBMWd4TVNwOWdEWHJnLVZ6YVpvM1dZVlJKRGhDVHJCd1Y4a20zTFFxa1o4bi1XT25jS1h3V2NXbEJQYWNMdnFJdFFoR1g2RF9ydw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학 · 단독</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>텔레그램 믿고 썼는데</mark>…방산업체 소통방까지 우려</h3>
-    <p class="meta">한국경제 · 21시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 3</span><span>출처 한국경제</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiWkFVX3lxTE11aWNOcE5XWmlPVi1PMTMzR21ZU0pZT29Gc1lELXZuYktSYVhkeHQ4bHgyQllwNVM1bEFMQnduZXRfVjVQbU5hZHFPNGJZUmhRd0wzNzJvX0pPUQ?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">2028년까지 기다릴 수도 없고…삼성 매장 갔다가 <mark>&#x27;당황&#x27;</mark></h3>
-    <p class="meta">한국경제 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 4</span><span>출처 한국경제</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQV3A5SWkwZjhncXQxMGt1bHp6cmpiRWYzeHB4dlRBLUlkN2xwZWl3VlRFYlFkang5bVpQcFdfSzdaZWJnbHdyTm9WN2dmNmkzMFFuWEI2dXBncDJKWkNIRkQ3Z3JtTnZhcVp4UWVQcmRJcmluR1ZTWjJKX0FaTTlRag?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m">오픈AI, 24시간 혼자 일하는 <mark>‘GPT-6.3’</mark> 출시…챗GPT 사용량 3배</h3>
-    <p class="meta">이데일리 · 12.12</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 5</span><span>출처 이데일리</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMigwFBVV95cUxOU0JXRHZxeGp1RGdGXzVlbnIxZTZtSm9RdFdmYWVmelM3Q3ZnUFllS28zS0V2UHkwSWtScXgyZHFQeWUzcTJWYW1wdGR2QmsxaHctaEZHMmprMnVaRmFBTEJyREcxQzl1NXBIWTdTZzVrcFVLOXE1RjhPelNKTlhLNzViOA?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">IT·과학</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m"><mark>스마트폰에 밀렸던</mark> 기내 디스플레이의 부활…K디스플레이, 하늘서 새 먹거리 찾는다</h3>
-    <p class="meta">조선일보 · 4시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · IT·과학 6</span><span>출처 조선일보</span></div>
-</a></div>
-</section>
-<section id="ent">
-  <h2>연예·문화</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 연예·문화</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>연예·문화 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>&#x27;수영과 결별&#x27; 정경호, 하정우 결혼식 포착…&quot;굳은 표정 야윈 얼굴&quot;</li><li>오해 오열까지…&#x27;굿파트너2&#x27; 이도윤이 이끈 &#x27;반전 서사&#x27;</li><li>이원석, 알고보니 돌싱 6년 차…이혼 후 심경 고백 &quot;근처만 가도 숨이 안 쉬어져&quot;</li><li>&quot;&#x27;오빠 받을 것&#x27; 전도연에 &#x27;말도 안 돼&#x27; 혼냈는데&quot;…설경구, &#x27;지천명 아이돌&#x27; 다시 찾은 꿈(청룡 수상인터뷰)</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMic0FVX3lxTE5YMk1FbmtHdEFXQzdGNUctX2MtU3l5RmxpVlR4dGVFZUJBVnAwOUZzSDh1YTVYWU5BV2w1WTE3WDNxaFpFWFhLSld1dFNhUUFqcHRNVl93Z2hMTHhQTDQtUzZHNXVQWnNMTDdTSHVIMFVaV0HSAXhBVV95cUxPNFZUNHZfLVBIWGt5Q2ZhSmgzYk8wbU1zVG10amNRcC0tNk5LUldLd3B5cDlEVXc4MEZsUFl1YUEtei1JM2VSZWpyZ0J1a0hLZmFzUzdXU2ZNelJ2SWtYWUZpeC1nbHNlVWNONHhtSVZaYkN6blR1c0Y?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>&#x27;수영과 결별&#x27;</mark> 정경호, 하정우 결혼식 포착…&quot;굳은 표정 야윈 얼굴&quot;</h3>
-    <p class="meta">머니투데이 · 3시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 1</span><span>출처 머니투데이</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE81UjZxOG1ya05qT1lqZm9Dc0Y4blVWNEh5OHY3NDEzbWlxOXVZQ3BwQ29QeExQa3VQbHhReVpocm1KdVhDMVhrSElMb1JkQQ?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">오해 오열까지…<mark>&#x27;굿파트너2&#x27;</mark> 이도윤이 이끈 &#x27;반전 서사&#x27;</h3>
-    <p class="meta">전자신문 · 3시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 2</span><span>출처 전자신문</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMihAFBVV95cUxPNEFxNjQzTEN2VkpHSGpDa2JiQlhXb0NjWFdmQjlKM3VwY0pLdTRKUXpSeHVJQVhLYTJtV1VlRVhjSjVtOGhQYXdyT194TnI1VE04TEtrMXhweUZDeHJibVVvVjFBbG1BTml5Vlp0ZTN0YW9ZamNSZWlKVEQ2ejBfMzVMYWfSAZgBQVVfeXFMTmJ2bWtCSVNrc0VhMnNKSFpRVG9KWXZlWVZxc0lyeVZtcnFVQ0h2UXY4TUdGR3NsRDV6bTc5cDRVczBmM09UbmVCQ0NpaGFqU1ItQmFaa1Y2OFdNSUlJTHpBSExsMmRQMXExdUtMZmtTc3hfR2xMZHc3N0R5RFlDREhJQTVicHQ4WVliZFV4YjUzWDVDNTR2Rmw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m">이원석, 알고보니 돌싱 6년 차…이혼 후 심경 고백 <mark>&quot;근처만 가도 숨이 안 쉬어져&quot;</mark></h3>
-    <p class="meta">Chosunbiz · 16시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 3</span><span>출처 Chosunbiz</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiigFBVV95cUxNYmVyMF9oZlRycm1KLXRWZGRVVXRiVGdZai01VGFaTTR5Y2E2cEdwdUg4RGxJckh1Wk12NkFoUm1LMlA0MGl3QmM4MmpDeU4xdm5ZTXVPZ1p3MW0yZjZhUmJDWlA2TTN3d2V6YUFaQ1ItSzN3UWVNX1JMTll4bWJJaWxuLUdvenFfN0E?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화 · 단독</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-s">&quot;<mark>&#x27;오빠 받을 것&#x27;</mark> 전도연에 &#x27;말도 안 돼&#x27; 혼냈는데&quot;…설경구, &#x27;지천명 아이돌&#x27; 다시 찾은 꿈(청룡 수상인터뷰)</h3>
-    <p class="meta">조선일보 · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 4</span><span>출처 조선일보</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiYEFVX3lxTE05Mm1jRTZ5ZDJKSjV4eWVyeUFwdDFreWRRQnFObVpocXQyMUxCSzRDYmNzR3dnLUl2WWtUMElSVmtvemd6N005dVRVd080OFB1clJ6bC1JTldUQ05NZ1pVTw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">장원영, <mark>&#x27;AAA&#x27;</mark> 이어 &#x27;뮤직뱅크 글로벌 페스티벌&#x27; MC 출격</h3>
-    <p class="meta">iMBC 연예 · 15시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 5</span><span>출처 iMBC 연예</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiXkFVX3lxTE1JRXlrZmx1V0pYaUxPQS0xbnFnd0JCcnVNQUdXOXlMZUhIa1dOT2hnbEoyb2ZvX1lSZGxFbGtRZnBZU2gxYnRvdnVTZkJ1cEpWM2FSQ0VsbDR4VkpyN0E?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">연예·문화</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>&#x27;어벤져스:둠스데이&#x27;</mark> 사전 예매 역대 2위...127만 장 돌파</h3>
-    <p class="meta">YTN · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 연예·문화 6</span><span>출처 YTN</span></div>
-</a></div>
-</section>
-<section id="sports">
-  <h2>스포츠</h2>
-  <div class="deck"><article class="card cover">
-  <div class="top"><span class="pill">오늘의 스포츠</span><span class="cnt">1 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>꼭 알아야 할<br><mark>스포츠 뉴스 6가지</mark></h3>
-    <ol class="toc"><li>‘8억 잭팟’ 김도영, 벌써 이정후 연봉 기록 2개 뺏었다…7년간 31억 대기록까지 넘어설까</li><li>‘찰떡 호흡’ 빛난 서승재·김원호…중국 꺾고 왕중왕전 2연패</li><li>&#x27;필드골 5290개&#x27; 라건아, 서장훈 넘었다! KBL 역대 최다 야투 신기록...워니, 김선형 제치고 &#x27;통산 8130점&#x27; SK 최다 득점 1위</li><li>&quot;세상에, 현실 같지 않다&quot; 안세영 울린 中 왕즈이 활짝 웃었다! &#x27;58연승&#x27; 막더니 우승하고 폴짝...&quot;울 줄 알았는데 기쁨이 더 컸어&quot;</li></ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE54bUNmVFg0ZFllQlhBczhqbzRWWTVGbnZTUzB0RDV1RF9selRDT3B6YW9fcWN3NUJkZmlVVXZSSENBdlJFcGVTREFtT1hPZjMzRG9LdWlEajdFSllJaXZaT1Z2VnhWY0cyOXfSAW9BVV95cUxQSUxxTnNVWjJmSF9kMHJGRkh2VWhJamFZWXpiQkI2RDBlbHp0bWZmNzByM3V1d0swUGxNYkNnRVdldE0zVm1GN0JrYVB4N2lkNUVGTjJBQ1g1YzgzMDYwcVM1emRMTUIwc1l1Y043TTA?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">2 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m"><mark>‘8억 잭팟’</mark> 김도영, 벌써 이정후 연봉 기록 2개 뺏었다…7년간 31억 대기록까지 넘어설까</h3>
-    <p class="meta">머니투데이 · 3시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 1</span><span>출처 머니투데이</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBsMXp1NU1rSUwzTEJ5V3ZxdE5QbmZ1bW1RNnZ0Z1hzNnNLQVpVa1IzVzljUk9IRERQTENJdDhhWmdBMV9Kcm03Zkx2cG9BU1dYbXpoSw?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">3 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>‘찰떡 호흡’</mark> 빛난 서승재·김원호…중국 꺾고 왕중왕전 2연패</h3>
-    <p class="meta">JTBC · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 2</span><span>출처 JTBC</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcDY3STJ3YVFoWmgzT0ExS1JVcWh4NS1LSGtIZ2hsUHVnX1dkRUFGV1Rmc05JdFVWdDV5NVRGY0pRcl9CUFpWWjhyek5IanE3OWhlbnlmVUpxX09oVkV4dnF2NTk3S01Vc1NqVkZMMldQQnBXcHN2OEdBdFVpallNQTdyNjVFNUJ2VzlF0gGfAUFVX3lxTE1QeW43dkxIMXVwSlhsbWo3NUIzTzdDM0VMR0lQMEJMUWtXZXB2cDZqODBxeTBhc2hXNjR5RXVDd09YTjNyVTlYYTNOLTZlMkJ2ZXVHWm1VdUctUTRaMW9QRkdZQVdha1ppTEhlalNYQnNXNWFJaEpUMUoxZ2VRdU82Y3dLbGdmcEZfLTBUSy1HMGJiVGp1amtKNWNseUZtMA?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">4 / 7</span></div>
-  <div class="body">
-    <h3 class="t-s"><mark>&#x27;필드골 5290개&#x27;</mark> 라건아, 서장훈 넘었다! KBL 역대 최다 야투 신기록...워니, 김선형 제치고 &#x27;통산 8130점&#x27; SK 최다 득점 1위</h3>
-    <p class="meta">Chosunbiz · 5시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 3</span><span>출처 Chosunbiz</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiYkFVX3lxTE5Va1hMZ1dRSUJYZUVPWG9WekpWSlNzTmMtZXMzbWk3bUVtT0hRT21fbnpXSjJFRVA0eFViWXBteFZVMm5vNUlvcFN0OWI3SkFaVkRwSmhuRnduQ2tBU2EycEJn?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">5 / 7</span></div>
-  <div class="body">
-    <h3 class="t-s"><mark>&quot;세상에, 현실 같지 않다&quot;</mark> 안세영 울린 中 왕즈이 활짝 웃었다! &#x27;58연승&#x27; 막더니 우승하고 폴짝...&quot;울 줄 알았는데 기쁨이 더 컸어&quot;</h3>
-    <p class="meta">미주중앙일보 · 6시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 4</span><span>출처 미주중앙일보</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiakFVX3lxTE1udVlUQS1sVEF6N3dra2ZRb3M2Z3FjajV2Q29TQ3FqMXFCUDd6clJzVnRLRElxSEVJcUxhVVlwdmlHYVhkMG54MTNBUUxEM3lhR3RobnFQZ0xxeFJteDlsV1pEMHYzUWRDUFHSAW9BVV95cUxNUXJpSUZJZ3djRS1UQXNGem5TbVNEb1RFOVR2S1N1Q1VoQ1lyMkszbGJpcnpSTzNlbGJwU0RYdXlCRFgwZWpOR3pCNmN5TkJCMUMwYTlMcUdYdTZQNDhXVkRpTGdjdURUZGJORHMyWmM?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">6 / 7</span></div>
-  <div class="body">
-    <h3 class="t-m">투수도 야수도 괜찮은 선수 나온다…<mark>&#x27;100억&#x27;</mark> 홍창기 보상선수, LG 행복한 고민 될까</h3>
-    <p class="meta">머니투데이 · 1시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 5</span><span>출처 머니투데이</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9NdWJMM2VVWkQ5bkx0VFJid0lLSlUtWW1TR3g1WFB5dWkwdHlBYUROZDBGWDlFT1BLVzk0SXV3ZjkxVnp5bHdVeWktRUJfNVJRMXMyTU5lQ2RUSGVGS0RJd3lSYVFJSVU?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">7 / 7</span></div>
-  <div class="body">
-    <h3 class="t-l">김주형-유해란, 혼성 골프대회 공동 <mark>8위…한국</mark> 선수끼리 첫 출전</h3>
-    <p class="meta">연합뉴스TV · 2시간 전</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 6</span><span>출처 연합뉴스TV</span></div>
-</a></div>
-</section>
 </main>
 <footer>
-  카드를 누르면 원문 기사로 이동해요.<br>
-  출처: Google 뉴스 RSS · 각 기사의 저작권은 해당 언론사에 있습니다. · <a href="archive/">지난 카드뉴스</a>
+  카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
+  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="archive/">지난 카드뉴스</a>
 </footer>
 </body>
 </html>

@@ -1,0 +1,20 @@
+{
+ "updated": "2026-12-14T11:27:08.244632+09:00",
+ "picked": 12,
+ "feeds": {
+  "gn:top": 34,
+  "gn:NATION": 70,
+  "gn:BUSINESS": 70,
+  "gn:WORLD": 36,
+  "gn:TECHNOLOGY": 61,
+  "gn:ENTERTAINMENT": 62,
+  "gn:SPORTS": 27,
+  "yna:politics": 120,
+  "yna:economy": 120,
+  "yna:society": 120,
+  "yna:international": 120,
+  "yna:industry": 120,
+  "yna:culture": 120,
+  "yna:sports": 120
+ }
+}
