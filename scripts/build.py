@@ -215,7 +215,7 @@ def render(items, now):
   <div class="body">
     <h3 class="t-l">{esc(short_date)},<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 {len(items)}가지</mark></h3>
     <ol class="toc">{lis}</ol>
-    <p class="next">넘겨서 확인하기 <b>→</b></p>
+    <p class="next" style="cursor:pointer">넘겨서 확인하기 <b>→</b></p>
   </div>
   <div class="foot"><span><b>{BRAND}</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
 </article>''']
@@ -248,14 +248,23 @@ def render(items, now):
 :root{{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}}
-header{{max-width:1240px;margin:0 auto;padding:44px 24px 8px}}
+header{{max-width:520px;margin:0 auto;padding:36px 20px 4px}}
 h1{{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}}
 header p{{margin:0;color:var(--muted);font-size:15px}}
-main{{max-width:1240px;margin:0 auto;padding:18px 0 24px}}
-.deck{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:4px 24px 22px}}
-@media (max-width:700px){{.deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}}.card{{flex:none;width:86vw}}}}
-.card{{aspect-ratio:4/5;scroll-snap-align:center;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:28px 28px 20px;container-type:inline-size;transition:transform .15s,box-shadow .15s}}
-a.card:hover{{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}}
+main{{padding:18px 0 8px}}
+.viewer{{position:relative;width:min(100vw - 40px,480px);margin:0 auto}}
+.deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}}
+.deck::-webkit-scrollbar{{display:none}}
+.arrow{{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center;z-index:2}}
+.arrow:disabled{{opacity:.25;cursor:default}}
+.prev{{left:-64px}}.next-btn{{right:-64px}}
+@media (max-width:640px){{.arrow{{display:none}}}}
+.dots{{display:flex;justify-content:center;gap:6px;margin:16px 0 0}}
+.dots button{{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#c9c3b8;cursor:pointer;transition:width .2s,background .2s}}
+.dots button.on{{width:22px;background:var(--accent)}}
+.hint{{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}}
+.card{{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:8% 8% 6%;container-type:inline-size}}
+a.card:hover .next{{text-decoration:underline}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
 .pill{{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .cnt{{font-size:13px;font-weight:600;color:var(--muted)}}
@@ -275,7 +284,7 @@ mark{{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,tra
 .toc b{{color:var(--ink);margin-right:3px}}
 .foot{{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}}
 .foot b{{color:var(--ink)}}
-footer{{max-width:1240px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}}
+footer{{max-width:520px;margin:0 auto;padding:24px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}}
 footer a{{color:inherit}}
 </style>
 </head>
@@ -286,12 +295,51 @@ footer a{{color:inherit}}
   <p>{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 연합뉴스 주요 뉴스 {len(items)}개</p>
 </header>
 <main>
-<div class="deck">{"".join(cards)}</div>
+<div class="viewer">
+  <button class="arrow prev" aria-label="이전 뉴스">←</button>
+  <div class="deck" id="deck">{"".join(cards)}</div>
+  <button class="arrow next-btn" aria-label="다음 뉴스">→</button>
+</div>
+<div class="dots" id="dots"></div>
+<p class="hint">옆으로 밀거나 ← → 키로 넘겨 보세요</p>
 </main>
 <footer>
   카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
   출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="archive/">지난 카드뉴스</a>
 </footer>
+<script>
+(() => {{
+  const deck = document.getElementById("deck"), dotsEl = document.getElementById("dots");
+  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".next-btn");
+  const dots = cards.map((_, i) => {{
+    const b = document.createElement("button");
+    b.setAttribute("aria-label", (i + 1) + "번째 카드");
+    b.onclick = () => go(i);
+    dotsEl.appendChild(b);
+    return b;
+  }});
+  const cur = () => Math.round(deck.scrollLeft / deck.clientWidth);
+  const go = i => deck.scrollTo({{left: Math.max(0, Math.min(cards.length - 1, i)) * deck.clientWidth}});
+  const sync = () => {{
+    const i = cur();
+    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    prev.disabled = i === 0;
+    next.disabled = i === cards.length - 1;
+    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname);
+  }};
+  prev.onclick = () => go(cur() - 1);
+  next.onclick = () => go(cur() + 1);
+  cards[0].querySelector(".next")?.addEventListener("click", () => go(1));
+  deck.addEventListener("scroll", () => requestAnimationFrame(sync), {{passive: true}});
+  document.addEventListener("keydown", e => {{
+    if (e.key === "ArrowRight") go(cur() + 1);
+    if (e.key === "ArrowLeft") go(cur() - 1);
+  }});
+  const start = parseInt(location.hash.slice(1), 10);
+  if (start > 1) {{ deck.style.scrollBehavior = "auto"; go(start - 1); deck.style.scrollBehavior = ""; }}
+  sync();
+}})();
+</script>
 </body>
 </html>
 '''
