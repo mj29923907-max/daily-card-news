@@ -66,6 +66,8 @@ def parse(xml_bytes):
         desc = clean(it.findtext("description"))
         desc = re.sub(r"^\([^)]{1,20}=연합뉴스\)\s*(?:[^=]{0,30}(?:기자|특파원)\s*=\s*)?", "", desc)
         desc = re.sub(r"\s*(?:\.\.\.|…)$", "…", desc)
+        if len(desc) < 15:
+            desc = ""
         if desc.startswith(title[:15]) or "news.google.com" in (it.findtext("link") or ""):
             desc = ""  # Google 뉴스 설명은 제목 반복이라 버림
         pub = it.findtext("pubDate")
