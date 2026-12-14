@@ -2,205 +2,269 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>오늘의 카드뉴스 · 2026년 12월 14일 (월)</title>
 <meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 12개를 카드뉴스로">
+<meta name="theme-color" content="#eeebe5">
+<meta property="og:title" content="오늘의 카드뉴스 · 2026년 12월 14일 (월)">
+<meta property="og:description" content="홍익표 통일장관 후보자 청문회…논문표절·재산신고 의혹… / 아이젠코트, &#x27;네타냐후 지우기&#x27; 속도…거리에선 지지·… / 롯데글로벌로지스, &#x27;소비자중심경영&#x27; 사업자로 재지정">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}
+:root{--page:#eeebe5;--card:#fdf5e4;--ink:#141414;--muted:#6a6358;--line:#141414;--accent:#f4511e;--hl:#ffe14d}
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}
-header{max-width:520px;margin:0 auto;padding:36px 20px 4px}
-h1{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}
-header p{margin:0;color:var(--muted);font-size:15px}
-main{padding:18px 0 8px}
-.viewer{position:relative;width:min(100vw - 40px,480px);margin:0 auto}
-.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;box-shadow:0 18px 40px -24px rgba(0,0,0,.45)}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased;min-height:100svh;display:flex;flex-direction:column}
+header{width:min(100vw - 40px,460px);margin:0 auto;padding:28px 0 16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+h1{font-size:26px;font-weight:800;letter-spacing:-.04em;margin:0}
+header p{margin:4px 0 0;color:var(--muted);font-size:13px}
+.badge{flex:none;font-size:12px;font-weight:700;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:5px 10px}
+main{flex:1}
+.viewer{position:relative;width:min(100vw - 40px,460px);margin:0 auto}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:6px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 48px -28px rgba(60,40,10,.45);cursor:grab}
+.deck.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}
 .deck::-webkit-scrollbar{display:none}
-.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;font-weight:800;cursor:pointer;display:grid;place-items:center;z-index:2}
-.arrow:disabled{opacity:.25;cursor:default}
-.prev{left:-64px}.next-btn{right:-64px}
-@media (max-width:640px){.arrow{display:none}}
-.dots{display:flex;justify-content:center;gap:6px;margin:16px 0 0}
-.dots button{width:7px;height:7px;padding:0;border:0;border-radius:999px;background:#c9c3b8;cursor:pointer;transition:width .2s,background .2s}
-.dots button.on{width:22px;background:var(--accent)}
-.hint{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
-.card{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:8% 8% 6%;container-type:inline-size}
-a.card:hover .next{text-decoration:underline}
+.card{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;background:var(--card);display:flex;flex-direction:column;padding:8.5% 8.5% 6.5%;container-type:inline-size;user-select:none}
 .top{display:flex;justify-content:space-between;align-items:center}
-.pill{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cnt{font-size:13px;font-weight:600;color:var(--muted)}
-.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}
-h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
-.t-xl{font-size:clamp(28px,10.5cqi,38px)}
-.t-l{font-size:clamp(25px,9cqi,33px)}
-.t-m{font-size:clamp(22px,7.8cqi,28px)}
-.t-s{font-size:clamp(19px,6.6cqi,24px)}
-mark{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.desc{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.next{margin:2px 0 0;font-weight:700;font-size:14px}
-.next b{color:var(--accent);margin-left:6px}
-.toc{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.55}
-.toc li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.toc .more{list-style:none;margin-left:-20px}
-.toc b{color:var(--ink);margin-right:3px}
-.foot{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}
+.pill{background:var(--accent);color:#fff;font-weight:700;font-size:clamp(11px,3cqi,13px);padding:.5em 1em;border-radius:999px;max-width:72%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cnt{font-size:clamp(11px,3cqi,13px);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3.6cqi,16px);min-height:0}
+.eyebrow{margin:0;font-size:clamp(11px,3.2cqi,14px);font-weight:800;letter-spacing:.12em;color:var(--accent)}
+h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.24;word-break:keep-all;overflow-wrap:anywhere}
+.t-xl{font-size:clamp(28px,10.4cqi,42px)}
+.t-l{font-size:clamp(25px,9cqi,37px)}
+.t-m{font-size:clamp(22px,7.8cqi,32px)}
+.t-s{font-size:clamp(19px,6.8cqi,27px)}
+mark{color:inherit;background:linear-gradient(transparent 56%,var(--hl) 56%,var(--hl) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.desc{margin:0;color:var(--muted);font-size:clamp(13px,3.7cqi,16px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{margin:0;color:var(--muted);font-size:clamp(12px,3.4cqi,14px)}
+.cta{align-self:flex-start;margin-top:4px;font-size:clamp(13px,3.6cqi,15px);font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1.5px solid transparent}
+.cta:hover{border-color:var(--ink)}
+.cta i,.go i{font-style:normal;color:var(--accent);margin-left:.4em}
+.cta.ghost{color:var(--muted)}
+.ends{display:flex;gap:22px}
+.toc{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:clamp(5px,1.8cqi,8px);font-size:clamp(12px,3.4cqi,14px)}
+.toc li{display:flex;gap:8px;align-items:baseline;min-width:0}
+.toc em{font-style:normal;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.toc b{flex:none;font-weight:700}
+.toc span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more{margin:-4px 0 0;font-size:clamp(12px,3.2cqi,13px);color:var(--muted)}
+.foot{border-top:1.5px solid var(--line);padding-top:clamp(10px,3cqi,14px);display:flex;justify-content:space-between;gap:10px;font-size:clamp(10.5px,2.9cqi,12px);color:var(--muted)}
 .foot b{color:var(--ink)}
-footer{max-width:520px;margin:0 auto;padding:24px 20px 48px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.go{color:var(--ink);font-weight:700;cursor:pointer;white-space:nowrap}
+.arrow{position:absolute;top:50%;translate:0 -50%;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px -8px rgba(0,0,0,.35);transition:opacity .2s,transform .15s}
+.arrow:hover{transform:scale(1.06)}
+.arrow:disabled{opacity:0;pointer-events:none}
+.prev{left:-70px}.nxt{right:-70px}
+@media (max-width:640px){.arrow{display:none}}
+.bar{display:flex;gap:4px;margin:16px auto 0;width:min(100vw - 40px,460px)}
+.bar button{flex:1;height:4px;padding:0;border:0;border-radius:2px;background:#d8d2c7;cursor:pointer}
+.bar button.on{background:var(--accent)}
+.bar button.seen{background:#b9b1a4}
+.hint{text-align:center;color:var(--muted);font-size:12.5px;margin:12px 0 0}
+footer{width:min(100vw - 40px,460px);margin:0 auto;padding:28px 0 calc(32px + env(safe-area-inset-bottom));color:var(--muted);font-size:12px;line-height:1.7;text-align:center}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header>
-  <span class="pill">☀️ 매일 아침 8시 30분 업데이트</span>
-  <h1>오늘의 카드뉴스</h1>
-  <p>2026년 12월 14일 (월) · 11:31 기준 · 연합뉴스 주요 뉴스 12개</p>
+  <div><h1>오늘의 카드뉴스</h1><p>2026년 12월 14일 (월) · 11:36 업데이트</p></div>
+  <span class="badge">매일 08:30</span>
 </header>
 <main>
 <div class="viewer">
-  <button class="arrow prev" aria-label="이전 뉴스">←</button>
+  <button class="arrow prev" aria-label="이전 카드">←</button>
   <div class="deck" id="deck"><article class="card cover">
-  <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / 13</span></div>
+  <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / 14</span></div>
   <div class="body">
-    <h3 class="t-l">12월 14일 월요일,<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 12가지</mark></h3>
-    <ol class="toc"><li><b>경제</b> 소진공, 공정위 &#x27;소비자중심경영&#x27; 사업자로 신규 지정</li><li><b>정치</b> 경기교사노조 &quot;학교안전법 개정안 전면 재검토해야&quot;</li><li><b>경제</b> 코스피, 1%대 반등해 5,100선 회복…코스닥 2%대↑</li><li><b>사회</b> AI 성착취물 텔레그램방 &#x27;그놈&#x27;…전직 경찰관 징역 7년 구형</li><li><b>국제</b> 이스라엘 새 정부도 연일 가자 공습…천막촌 어린이 참변 속출</li><li><b>산업·IT</b> 농진청 개발 고항산화 검정콩 산업화…민간과 협업</li><li class="more">외 6개 뉴스</li></ol>
-    <p class="next" style="cursor:pointer">넘겨서 확인하기 <b>→</b></p>
+    <p class="eyebrow">12.14 MON</p>
+    <h3 class="t-xl">오늘 꼭 알아야 할<br><mark>뉴스 12가지</mark></h3>
+    <ol class="toc"><li><em>01</em><b>정치</b><span>홍익표 통일장관 후보자 청문회…논문표절·재산신고 의혹 검증</span></li><li><em>02</em><b>국제</b><span>아이젠코트, &#x27;네타냐후 지우기&#x27; 속도…거리에선 지지·반대 시위</span></li><li><em>03</em><b>경제</b><span>롯데글로벌로지스, &#x27;소비자중심경영&#x27; 사업자로 재지정</span></li><li><em>04</em><b>정치</b><span>석달前 &#x27;안보협력 심화&#x27; 확인한 한미…대통령 방미 계기로 속도내나</span></li><li><em>05</em><b>경제</b><span>LH 공공임대주택 임대료 성실납부자에 신용점수 가점</span></li></ol><p class="more">+ 7개 더</p>
+    <p class="cta" data-go="1">넘겨서 확인하기 <i>→</i></p>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
-</article><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFA4WXlUQ3BqdmR2M0E5dmIxX185SFR6WF9QUkFZaS1GNEZBM2tuUU03Tmt5VmdoNzdkZUlxS004aXVOaURkLWNSeDl5V1VZdFBTQzMxQU5kWDdYMjDSAWBBVV95cUxOVW5xZngwakVFYjBzdkFPSWhTSUhZYm9md2h6ejdzX3BfcnFVVmNYdndQdU9OcXlEYUt2R0Y1YmlRUkNvVmJ5RXBoV3lfLVdmMms5bldTRWJrV2pPREE1WGg?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">2 / 13</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="1">첫 번째 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">정치</span><span class="cnt">2 / 14</span></div>
   <div class="body">
-    <h3 class="t-l">소진공, 공정위 <mark>&#x27;소비자중심경영&#x27;</mark> 사업자로 신규 지정</h3>
+    <h3 class="t-l"><mark>홍익표 통일장관 후보자 청문회</mark>…논문표절·재산신고 의혹 검증</h3>
     
-    <p class="next">기사 원문 보기 <b>→</b></p>
+    <p class="meta">연합뉴스 · 6시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1IUW5yeVlibEJoNDc5bmV3ZGh5QzJCVk9EYnU5aHVaY2U4VEcycE1VaE56QXBDOVNRaDVnMG5iYlNlT1N1T25fU2M4N0dEUjVpQzJqQ1RYYlp2c2_SAWBBVV95cUxNektwUThaWTcwTklDempJbXM4OElSVzdVbWlLT2M1czRvZktMRVFuRUZVX2M2SVp6NHR5YzNtYUR3MXBOcGZWSzVkN2FrTW12bG5lSlhISzNVNmRNVzZHMTc?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214074800061" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">정치</span><span class="cnt">3 / 13</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="2">다음 · 국제 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">국제</span><span class="cnt">3 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">아이젠코트, <mark>&#x27;네타냐후 지우기&#x27;</mark> 속도…거리에선 지지·반대 시위</h3>
+    
+    <p class="meta">연합뉴스 · 11시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZSVEzVEY5ci03U2wtTXh5T003dFhPd0ZFdXJGNmlRcmdCRC03eUVJZUdDbmt3M0Ezd3FLbWdfWE5lUGJoOVpHNzF4T0Fjb2FtakxaOFBZQVR5eHPSAWBBVV95cUxNYVAwaUMtaXRBQXJtdm9TakNWbk9YSHJ5NHRSMlBnTWxwdEJzRXVaUXdaMkk2Y3gxNVJyNmhxNXd1bjJSNVdSNDN6TUkyb004SDFXM3BZQWlQenZIRlVpdlI?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="3">다음 · 경제 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">경제</span><span class="cnt">4 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">롯데글로벌로지스, <mark>&#x27;소비자중심경영&#x27;</mark> 사업자로 재지정</h3>
+    
+    <p class="meta">연합뉴스 · 2시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1saTM2ODlDVDZIQ0JpWHFDVHpfOHhmanNrUVFTUlhnVzB2bUphUjhBUE9VTEN0NDgyUm02SWFyczRNc2kwV3dGUF85RUhrOW9QYnVaTTNCYnFkTEXSAWBBVV95cUxPVU1jZ3RLLW1FTk5jQ2hKSFJLai1Pb2Fkc2ZJNW1TX3NaYVJpV0tFTTNOR0k1RWZNMnJ5WElYZWgzRDdhRmlNeTFUNlVjX0FTbjhHcGc3bnNoYkpiX19FODI?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="4">다음 · 정치 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">정치</span><span class="cnt">5 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">석달前 <mark>&#x27;안보협력 심화&#x27;</mark> 확인한 한미…대통령 방미 계기로 속도내나</h3>
+    <p class="desc">(서울=연합뉴스) 김지헌 기자 = 이재명 대통령의 미국 방문을 계기로 한국과 미국이 1년 넘게 끌어오고 있는 조인트 팩트시트(공동설명자료) 후속...</p>
+    <p class="meta">연합뉴스 · 6분 전</p>
+    <a class="cta" href="https://www.yna.co.kr/view/AKR20261214063700504" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="5">다음 · 경제 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">경제</span><span class="cnt">6 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l"><mark>LH 공공임대주택</mark> 임대료 성실납부자에 신용점수 가점</h3>
+    
+    <p class="meta">연합뉴스 · 2시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ubGNpRlUteWNRRVJqRGNJc3dkZnpoOEEwVnVQY3c0bTAxdk9VbTN6cTJpUTVQZmxsb29Md05TeWFldFhVNFg2SzBKUWdBYXA0VmFSdkl5eUVZUzTSAWBBVV95cUxQT1o3WFNDMndjTzhaU2hfMjVOWUNWVS1Sd25wSC1hbDQ2YWdDUzU1ZzFzazd3R05MY2VZRjZ6VUo1alMzUjRXN0lta0F4cmUtbkhLMzUycVRic09oZkhfVDQ?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="6">다음 · 사회 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">사회</span><span class="cnt">7 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">李대통령 <mark>&quot;한국 주식시장 여전히 저평가…지금이 가장 저렴&quot;</mark></h3>
+    
+    <p class="meta">연합뉴스 · 2시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE5VWTczZTllODVfenNKNDh1V19YQnluNXRoVXloNFFrY1pzRmVSdGZXYzdHd2FuazEteFpDZFR3YWZYT1UydW1KRGRuYktlWW9oNnFWczhTU1p0eDDSAWBBVV95cUxOalJuNXlmOHRDdHRxeS1vUEVvLUZaMUFjZktEUFJMQUtqYWhEXzJ3YnYtSFUyWWVZd3JxSzFzSV9rVkEzSEVXTS01Mm9mTXRTVWF2enRBaG40U0pmVzhlMlM?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="7">다음 · 국제 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">국제</span><span class="cnt">8 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">G20에 젤렌스키 안부르고 푸틴 부른 트럼프…러 <mark>&quot;푸틴 화상 참석&quot;</mark></h3>
+    
+    <p class="meta">연합뉴스 · 14시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1VTlNKaDlVSUxZVHNTbUN2Z04xN2x3V0pNdVU1a1dnTlhBUFJhbVBlUUhDMW5UdzBHMmdZUnRZRWxlQk9PZU81NTU2eHl3SGI2bzMyZERudUMwUTjSAWBBVV95cUxQdnVDaEJ6T3ZnTHNjX29Cak41UEU5R2hXTFU4R3ZJUHNyR2JfVlB0U2lwNXk2dk1uQnJMRTRXOHlWVV9PNzlIaHdnTzl2dUFDcEdjREJGNlJ3Mk9vUTk2NTQ?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="8">다음 · 산업·IT 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">산업·IT</span><span class="cnt">9 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l"><mark>HD현대사이트솔루션 대형</mark> 전동지게차, 북미매체 올해의 제품상</h3>
+    <p class="desc">(서울=연합뉴스) 최평천 기자 = HD현대사이트솔루션은 자사의 16~18t급 대형 전동지게차 신모델(160/180B-X)이 북미 물류·산업장비 ...</p>
+    <p class="meta">연합뉴스 · 6분 전</p>
+    <a class="cta" href="https://www.yna.co.kr/view/AKR20261214061500003" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="9">다음 · 문화 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">문화</span><span class="cnt">10 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l"><mark>연합뉴스</mark>·HN상조, 국민 경조사 편의 증진 위해 맞손</h3>
+    <p class="desc">(서울=연합뉴스) 고미혜 기자 = 국가기간뉴스통신사 연합뉴스와 토털 라이프케어 기업 HN상조가 국민의 경조사 편의 증진을 위해 손을 맞잡았다.</p>
+    <p class="meta">연합뉴스 · 7분 전</p>
+    <a class="cta" href="https://www.yna.co.kr/view/AKR20261214032800505" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="10">다음 · 스포츠 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">스포츠</span><span class="cnt">11 / 14</span></div>
+  <div class="body">
+    <h3 class="t-l">신상훈, PGA 투어 Q스쿨 공동 70위…<mark>&#x27;한국 선수 전원 탈락&#x27;</mark></h3>
+    
+    <p class="meta">연합뉴스 · 3시간 전</p>
+    <a class="cta" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9fMDNEd1FwSHZ0enJvd0xsQmRPZnMzN29WR3FoLWJPSjdhUUFqMGlBcl9oUFh1WHdSSnM2Y0JrMEw2N1NFVEhOZHhlWHBROWVYQ29OelRGdVdDRFnSAWBBVV95cUxOWnZwTmpSSjFORmFyc1B6YkgzOU0zN09zWS1Wdzg1NWU1ODZ6T1k5R2sxQWtRbzMyLTJyenc3cVBfV0FaMFlNektpMlBwdWxVeUkyQnh0a2ZFU3RRd3ZRVS0?oc=5" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+  </div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="11">다음 · 정치 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">정치</span><span class="cnt">12 / 14</span></div>
   <div class="body">
     <h3 class="t-l">경기교사노조 <mark>&quot;학교안전법 개정안 전면 재검토해야&quot;</mark></h3>
     <p class="desc">(수원=연합뉴스) 최해민 기자 = 경기교사노동조합이 국회 본회의 의결을 앞둔 &#x27;학교안전사고 예방 및 보상에 관한 법률&#x27;(학교안전법) 개정안에 대...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
+    <p class="meta">연합뉴스 · 12분 전</p>
+    <a class="cta" href="https://www.yna.co.kr/view/AKR20261214074800061" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 7분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBwMDFySHRCNW1ra2s0MTdQM2NKa2RBMzRSMWxrZTNPUW51bG05eVZpcGI0UW1KRVdsbFVFU3lqSlBXUDd1YmVxZXZzZnFFcWt1WE5tanVVTmlaUjDSAWBBVV95cUxPOE9nY1g5WDh6a2xObS1rSG1nclBkazY4VFRYMXZRZTNjcUlNMDhSOGtPOWc3elZGcno2TWVZSTBVSkZWb2hzVzdCOGpKU0M0amVwcE83Y1ZJMnA5WHkwY18?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">4 / 13</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="12">다음 · 경제 뉴스 <i>→</i></span></div>
+</article><article class="card">
+  <div class="top"><span class="pill">경제 · 부산소식</span><span class="cnt">13 / 14</span></div>
   <div class="body">
-    <h3 class="t-l">코스피, <mark>1%대</mark> 반등해 5,100선 회복…코스닥 2%대↑</h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
+    <h3 class="t-l">해운항만 창업플랫폼 <mark>&#x27;1876 부산&#x27;</mark> 성과공유회</h3>
+    <p class="desc">(부산=연합뉴스) ▲ 해운항만 창업플랫폼 &#x27;1876 부산&#x27; 성과공유회 = 부산항만공사는 지난 11일 부산항국제전시컨벤션센터에서 해운항만 창업지원...</p>
+    <p class="meta">연합뉴스 · 20분 전</p>
+    <a class="cta" href="https://www.yna.co.kr/view/AKR20261214076800051" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214077400051" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">5 / 13</span></div>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span class="go" data-go="13">다음 · 오늘의 마무리 <i>→</i></span></div>
+</article><article class="card end">
+  <div class="top"><span class="pill">오늘은 여기까지</span><span class="cnt">14 / 14</span></div>
   <div class="body">
-    <h3 class="t-l">AI 성착취물 텔레그램방 <mark>&#x27;그놈&#x27;</mark>…전직 경찰관 징역 7년 구형</h3>
-    <p class="desc">(부산=연합뉴스) 차근호 기자 = 인공지능(AI)을 이용해 지인 사진으로 성적 허위 영상물 수백 개를 만들고 아동 성 착취물 등 5천여개를 소지...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
+    <p class="eyebrow">SEE YOU TOMORROW</p>
+    <h3 class="t-xl">내일 아침<br><mark>8시 30분</mark>에<br>또 만나요</h3>
+    <p class="desc">매일 아침 연합뉴스 주요 뉴스 12개를 카드뉴스로 정리해 드려요.</p>
+    <div class="ends"><span class="cta" data-go="0">처음으로 <i>↺</i></span><a class="cta ghost" href="archive/">지난 카드뉴스 <i>→</i></a></div>
   </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 3분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9uTHozV3l6OV9zdzQyaDY0QUxTVUx2ZlpvY2FpaExmbEdXODJXTnZ6TEVPZ3ZCN1Rmel93QXZCdm9qY0d1eV9MZkZOdFBabTYzYmlXS3RKVFpPZXfSAWBBVV95cUxQWnFsQ0JHX0JOamEybjJvaGhKVXc2QXJyQzJFT0JKU2xYcmRjTEVmYzBmNkx5eXB1TXFHMENrdjNsMHZjSGdWaE5fcTd4TXZfQUtLSldYR1p5UHN4WDQwcjU?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">6 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>이스라엘 새</mark> 정부도 연일 가자 공습…천막촌 어린이 참변 속출</h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214079200055" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">산업·IT</span><span class="cnt">7 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>농진청 개발</mark> 고항산화 검정콩 산업화…민간과 협업</h3>
-    <p class="desc">(전주=연합뉴스) 임채두 기자 = 농촌진흥청은 ㈜풀무원 등과 협업해 국립식량과학원이 개발한 고항산화 검정콩 &#x27;소만&#x27;의 산업화 길을 열었다고 15...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 산업·IT · 6분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9LX0NlZFU1YUhUNk8zOVczZ25HUnpZSjlDTDR0aG83S0tqalc2a2hFczNJMnVWX2o5MWpHNlFJWFFPRHN0ZFY5S1ZzYm0xVVFsYjh6Uk5mZ29vZXfSAWBBVV95cUxOdWJNSUdTd1NiOGFzNHBtdFJTNHFPQ3Zqblh1WFRnYlNieU5iTnBBR3BGRjc5UHhpZGptOEpudnQ0VUxzUVBiYUVKNmdHU190UUJ4cXFYX2hkeWIyVWxuVUM?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">문화 · 방송소식</span><span class="cnt">8 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">MBN 트로트 오디션 <mark>&#x27;무명전설2&#x27;</mark> 내년 1월 첫선</h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 문화 · 2시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214073651007" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">스포츠</span><span class="cnt">9 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">키움, 자유계약선수 함덕주 <mark>2년</mark> 총액 12억원에 영입</h3>
-    <p class="desc">(서울=연합뉴스) 이대호 기자 = 프로야구 키움 히어로즈가 자유계약선수 왼팔 투수 함덕주를 영입했다.</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 스포츠 · 4분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214076400504" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">정치</span><span class="cnt">10 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l"><mark>&#x27;김포 지뢰 부상&#x27;</mark> 이주은 예비역 대위, 7년 만에 전상자 인정</h3>
-    <p class="desc">(서울=연합뉴스) 전명훈 기자 = 2019년 8월 경기 김포 전방 지역에서 경계작전 중 지뢰 폭발로 왼쪽 발을 잃은 이주은 예비역 대위가 사건 ...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 정치 · 11분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE1pZ0tMWEJYV0NVM0pGR2xneklRTExEc3ZwOGVCX0VrZWw2M1BVcXRYUUtXVzZfLWZGM0lTNGRJeGkyclRvLUVnVFR3QW9OVDY5UFd3R2JQUjE5U0XSAWBBVV95cUxQeS11SWhPb2dnTUlqTzM2enRVSVVnMUN0bWJGdFdTT1ZkZVVlRVdrLUdWZ0JPekVSZFNTWS1yTks3Ymd5eUQ5dmpEeUd4R0l2cXJMTGdfQlp1VVE0bHA1aEU?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">경제</span><span class="cnt">11 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">IBK증권, 선익시스템 목표가↓…<mark>&quot;내년은 역대 최대 실적 기대&quot;</mark></h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 경제 · 3시간 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://www.yna.co.kr/view/AKR20261214080200052" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">사회</span><span class="cnt">12 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">창원서 퇴근하던 <mark>70대</mark> 치어 숨지게 한 50대 운전자 입건</h3>
-    <p class="desc">(창원=연합뉴스) 박영민 기자 = 경남 창원서부경찰서는 도로를 건너던 70대 보행자를 차로 치어 숨지게 한 혐의(교통사고처리특례법상 치사)로 5...</p>
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 사회 · 3분 전</span><span>출처 연합뉴스</span></div>
-</a><a class="card" href="https://news.google.com/rss/articles/CBMiW0FVX3lxTE9NaFJXRkxEZktmWkJMM3RCYmhnZ1VvZHVpUEJyMGVpdzA4UzRYT2s1czUtWWVBb2FRVVZ0SmxTUFpudEppRDRUd293ZUJTVzFTMExqa2ZacUFGWnfSAWBBVV95cUxQSVZWZDBjYVZxWkxQdHQyQy1MUkR3ai1mOFVHMzU3ZkVPVTFuV0U2b2xkQXk4QmlITXNEczk0VVJRM3RpaUI4Q1k1elRNcFp1Y1VuTURPaXpJZGFLZndzUHk?oc=5" target="_blank" rel="noopener">
-  <div class="top"><span class="pill">국제</span><span class="cnt">13 / 13</span></div>
-  <div class="body">
-    <h3 class="t-l">엘살바도르 치안 스위스만큼 안전…주민 90% <mark>&quot;밤에 걸어도 안심&quot;</mark></h3>
-    
-    <p class="next">기사 원문 보기 <b>→</b></p>
-  </div>
-  <div class="foot"><span><b>@오늘의카드뉴스</b> · 국제 · 7시간 전</span><span>출처 연합뉴스</span></div>
-</a></div>
-  <button class="arrow next-btn" aria-label="다음 뉴스">→</button>
+  <div class="foot"><span><b>@오늘의카드뉴스</b> · 출처 연합뉴스</span><span>2026년 12월 14일 (월)</span></div>
+</article></div>
+  <button class="arrow nxt" aria-label="다음 카드">→</button>
 </div>
-<div class="dots" id="dots"></div>
-<p class="hint">옆으로 밀거나 ← → 키로 넘겨 보세요</p>
+<div class="bar" id="bar"></div>
+<p class="hint">옆으로 밀어서 넘겨 보세요</p>
 </main>
 <footer>
-  카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
-  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="archive/">지난 카드뉴스</a>
+  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다.<br><a href="archive/">지난 카드뉴스</a>
 </footer>
 <script>
 (() => {
-  const deck = document.getElementById("deck"), dotsEl = document.getElementById("dots");
-  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".next-btn");
-  const dots = cards.map((_, i) => {
+  const deck = document.getElementById("deck"), bar = document.getElementById("bar");
+  const cards = [...deck.children], prev = document.querySelector(".prev"), next = document.querySelector(".nxt");
+  const hint = document.querySelector(".hint");
+  if (matchMedia("(pointer:fine)").matches) hint.textContent = "← → 키, 화살표 버튼, 드래그로 넘겨 보세요";
+  const segs = cards.map((_, i) => {
     const b = document.createElement("button");
     b.setAttribute("aria-label", (i + 1) + "번째 카드");
     b.onclick = () => go(i);
-    dotsEl.appendChild(b);
+    bar.appendChild(b);
     return b;
   });
   const cur = () => Math.round(deck.scrollLeft / deck.clientWidth);
   const go = i => deck.scrollTo({left: Math.max(0, Math.min(cards.length - 1, i)) * deck.clientWidth});
+  let last = -1;
   const sync = () => {
     const i = cur();
-    dots.forEach((d, j) => d.classList.toggle("on", j === i));
+    if (i === last) return;
+    last = i;
+    segs.forEach((d, j) => { d.classList.toggle("on", j === i); d.classList.toggle("seen", j < i); });
     prev.disabled = i === 0;
     next.disabled = i === cards.length - 1;
-    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname);
+    history.replaceState(null, "", i ? "#" + (i + 1) : location.pathname + location.search);
   };
   prev.onclick = () => go(cur() - 1);
   next.onclick = () => go(cur() + 1);
-  cards[0].querySelector(".next")?.addEventListener("click", () => go(1));
+  deck.addEventListener("click", e => {
+    const t = e.target.closest("[data-go]");
+    if (t) go(+t.dataset.go);
+  });
   deck.addEventListener("scroll", () => requestAnimationFrame(sync), {passive: true});
   document.addEventListener("keydown", e => {
-    if (e.key === "ArrowRight") go(cur() + 1);
-    if (e.key === "ArrowLeft") go(cur() - 1);
+    if (e.key === "ArrowRight") { e.preventDefault(); go(cur() + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(cur() - 1); }
   });
+  // 마우스로 끌어서 넘기기
+  let x0 = null, s0 = 0, moved = false;
+  deck.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    x0 = e.clientX; s0 = deck.scrollLeft; moved = false;
+  });
+  addEventListener("pointermove", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 5 && !moved) { moved = true; deck.classList.add("drag"); }
+    if (moved) deck.scrollLeft = s0 - dx;
+  });
+  addEventListener("pointerup", e => {
+    if (x0 === null) return;
+    const dx = e.clientX - x0, i = Math.round(s0 / deck.clientWidth);
+    x0 = null;
+    if (!moved) return;
+    deck.classList.remove("drag");
+    go(Math.abs(dx) > deck.clientWidth * 0.15 ? i - Math.sign(dx) : i);
+  });
+  deck.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   const start = parseInt(location.hash.slice(1), 10);
   if (start > 1) { deck.style.scrollBehavior = "auto"; go(start - 1); deck.style.scrollBehavior = ""; }
   sync();
