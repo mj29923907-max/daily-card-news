@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-14T11:37:51.884668+09:00",
+ "updated": "2026-12-14T11:40:45.292574+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 36,
-  "gn:TECHNOLOGY": 59,
+  "gn:WORLD": 35,
+  "gn:TECHNOLOGY": 60,
   "gn:ENTERTAINMENT": 63,
-  "gn:SPORTS": 28,
+  "gn:SPORTS": 31,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "("
+  "yna_desc_sample": ""
  }
 }
