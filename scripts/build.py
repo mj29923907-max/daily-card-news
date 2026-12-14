@@ -102,7 +102,7 @@ def collect(fetcher=fetch, now=None):
 
     def take(it, cat):
         k = key_of(it["title"])
-        if k in seen or not fresh(it) or len(picked) >= TOTAL:
+        if k in seen or not fresh(it) or len(k) < 10 or len(picked) >= TOTAL:
             return False
         seen.add(k)
         picked.append(dict(it, cat=cat, source=SOURCE_NAME))
@@ -162,6 +162,7 @@ def split_title(title):
     m = re.match(r"^\s*[\[【<]([^\]】>]{1,8})[\]】>]\s*(.+)$", title)
     label, rest = (m.group(1), m.group(2)) if m else ("", title)
     rest = re.sub(r"\s*[\[【][^\]】]{1,10}[\]】]\s*$", "", rest)  # trailing [리얼미터]
+    rest = re.sub(r"\s*\((?:종합|[0-9]+보|속보|상보)[^)]{0,6}\)\s*$", "", rest)  # (종합2보)
     return label, rest
 
 
