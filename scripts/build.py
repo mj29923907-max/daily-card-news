@@ -371,6 +371,12 @@ def render(items, now):
 <title>오늘의 카드뉴스 · {esc(date_label)}</title>
 <meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 {len(items)}개를 카드뉴스로">
 <meta name="theme-color" content="#e8e2d8">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="카드뉴스">
 <meta property="og:title" content="오늘의 카드뉴스 · {esc(date_label)}">
 <meta property="og:description" content="{esc(" / ".join(short(split_title(it["title"])[1], 30) for it in items[:3]))}">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -541,6 +547,7 @@ footer a{{color:inherit}}
   const start = parseInt(location.hash.slice(1), 10);
   if (start > 1) {{ deck.style.scrollBehavior = "auto"; go(start - 1); deck.style.scrollBehavior = ""; }}
   sync();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {{}});
 }})();
 </script>
 </body>
@@ -573,8 +580,15 @@ def main():
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
     with open(os.path.join(OUT, "archive", now.strftime("%Y-%m-%d") + ".html"), "w", encoding="utf-8") as f:
-        f.write(page.replace('href="archive/"', 'href="./"'))
+        arch = page.replace('href="archive/"', 'href="./"')
+        for x in ('manifest.webmanifest', 'icon-192.png', 'apple-touch-icon.png'):
+            arch = arch.replace(f'href="{x}"', f'href="../{x}"')
+        f.write(arch.replace('register("sw.js")', 'register("../sw.js")'))
     write_archive_index()
+    import shutil
+    sdir = os.path.join(ROOT, "static")
+    for name in os.listdir(sdir):
+        shutil.copy2(os.path.join(sdir, name), os.path.join(OUT, name))
     open(os.path.join(OUT, ".nojekyll"), "w").close()
     with open(os.path.join(OUT, "feeds.json"), "w", encoding="utf-8") as f:
         json.dump({"updated": now.isoformat(), "picked": len(items), "feeds": LOG}, f, ensure_ascii=False, indent=1)
