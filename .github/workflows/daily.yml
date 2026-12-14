@@ -1,0 +1,35 @@
+name: 매일 아침 카드뉴스 갱신
+
+on:
+  schedule:
+    - cron: "0 22 * * *"   # 매일 07:00 KST (22:00 UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-card-news
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 뉴스 수집 및 페이지 생성
+        run: python scripts/build.py
+      - name: 변경사항 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "카드뉴스 갱신: $(TZ=Asia/Seoul date +'%Y-%m-%d %H:%M')"
+          git push
