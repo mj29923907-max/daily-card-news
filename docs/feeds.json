@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-14T11:49:47.759863+09:00",
+ "updated": "2026-12-14T11:52:49.404939+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
   "gn:WORLD": 36,
-  "gn:TECHNOLOGY": 60,
-  "gn:ENTERTAINMENT": 64,
-  "gn:SPORTS": 29,
+  "gn:TECHNOLOGY": 59,
+  "gn:ENTERTAINMENT": 63,
+  "gn:SPORTS": 28,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "여야는 14일 홍익표 통일부 장관 후보자 청문회에서 또다시 고성을 주고받으며 '강 대 강' 양상으로 충돌했다."
+  "yna_desc_sample": "청와대는 14일 \"부동산 불법행위를 전담할 부동산감독원을 조속히 설치하고, 형사처벌·세금 추징·과징금 부과 등…"
  }
 }
