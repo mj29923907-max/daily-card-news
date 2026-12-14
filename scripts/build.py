@@ -145,6 +145,13 @@ def collect(fetcher=fetch, now=None):
         for it in safe(fetcher, GN_SEARCH, "gn:search"):
             if is_yna(it):
                 take(it, guess_cat(it))
+    # Google 뉴스에서 온 기사는 연합뉴스 RSS의 같은 기사로 요약·원문 링크를 채움
+    by_key = {key_of(x["title"]): x for v in yna.values() for x in v}
+    for it in picked:
+        m = by_key.get(key_of(it["title"]))
+        if m:
+            it["desc"] = it.get("desc") or m["desc"]
+            it["link"] = m["link"]
     return picked
 
 
