@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-14T13:45:54.671839+09:00",
+ "updated": "2026-12-14T15:01:34.014108+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
-  "gn:NATION": 70,
-  "gn:WORLD": 36,
-  "gn:TECHNOLOGY": 61,
-  "gn:ENTERTAINMENT": 64,
-  "gn:SPORTS": 31,
+  "gn:NATION": 0,
+  "gn:WORLD": 0,
+  "gn:TECHNOLOGY": 0,
+  "gn:ENTERTAINMENT": 0,
+  "gn:SPORTS": 34,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "홍익표 통일부 장관 후보자는 14일 \"남북관계의 당사자로서 우리의 주도적 역할을 찾고 국제사회의 폭넓은 지지와…"
+  "yna_desc_sample": "주요 20개국(G20) 정상회의 참석차 미국을 방문 중인 이재명 대통령은 14일(현지시간) 한준호…"
  }
 }
