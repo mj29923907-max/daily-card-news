@@ -102,84 +102,152 @@ def ago(when, now):
 
 
 WEEKDAYS = "월화수목금토일"
+BRAND = "@오늘의카드뉴스"
+
+
+def split_title(title):
+    """Pull a leading [속보]-style label out, return (label, rest)."""
+    m = re.match(r"^\s*[\[【<]([^\]】>]{1,8})[\]】>]\s*(.+)$", title)
+    label, rest = (m.group(1), m.group(2)) if m else ("", title)
+    rest = re.sub(r"\s*[\[【][^\]】]{1,10}[\]】]\s*$", "", rest)  # trailing [리얼미터]
+    return label, rest
+
+
+def highlight(title):
+    """Return escaped HTML of the title with one key phrase wrapped in <mark>."""
+    esc = html.escape
+    # 1) quoted phrase
+    m = re.search(r"([\"“‘'][^\"”’']{2,40}[\"”’'])", title)
+    # 2) phrase with a number (e.g. "지지율 33.2%", "10월 14일부터")
+    if not m:
+        m = re.search(r"(\S*\d[\d.,]*\s?[%％조억만원달러명건개배년월일시분위대]+\S*(?:\s\S*\d\S*)?)", title)
+    # 3) first clause before a separator
+    if not m:
+        m = re.search(r"^(.{4,18}?)(?=[,…·:]|\s[-–]\s)", title)
+    # 4) first two words
+    if not m:
+        m = re.search(r"^(\S+\s\S+)", title)
+    if not m:
+        return esc(title)
+    s, e = m.span(1)
+    while e > s + 1 and title[e - 1] in ",.…·:;":
+        e -= 1
+    return esc(title[:s]) + "<mark>" + esc(title[s:e]) + "</mark>" + esc(title[e:])
+
+
+def title_size(text):
+    n = len(text)
+    if n <= 22:
+        return "xl"
+    if n <= 38:
+        return "l"
+    if n <= 56:
+        return "m"
+    return "s"
 
 
 def render(sections, now):
     esc = html.escape
     date_label = f"{now.year}년 {now.month}월 {now.day}일 ({WEEKDAYS[now.weekday()]})"
-    nav = "".join(
-        f'<a href="#{s["key"]}" style="--c:{s["color"]}">{s["emoji"]} {esc(s["label"])}</a>' for s in sections
-    )
+    short_date = f"{now.month}월 {now.day}일 {WEEKDAYS[now.weekday()]}요일"
+    nav = "".join(f'<a href="#{s["key"]}">{esc(s["label"])}</a>' for s in sections)
     blocks = []
     for s in sections:
+        items = s["items"]
+        total = len(items) + 1
         cards = []
-        for i, it in enumerate(s["items"], 1):
-            cards.append(
-                f'''<a class="card" href="{esc(it["link"])}" target="_blank" rel="noopener" style="--c:{s["color"]}">
-  <div class="card-top"><span class="tag">{s["emoji"]} {esc(s["label"])}</span><span class="num">{i:02d}</span></div>
-  <h3>{esc(it["title"])}</h3>
-  <div class="card-bottom"><span>{esc(it["source"])}</span><span>{esc(ago(it["when"], now))}</span></div>
-</a>'''
-            )
-        blocks.append(
-            f'''<section id="{s["key"]}">
-  <h2 style="--c:{s["color"]}"><span>{s["emoji"]}</span>{esc(s["label"])}</h2>
+        # cover card
+        lis = "".join(f"<li>{esc(split_title(it['title'])[1])}</li>" for it in items[:4])
+        cards.append(f'''<article class="card cover">
+  <div class="top"><span class="pill">오늘의 {esc(s["label"])}</span><span class="cnt">1 / {total}</span></div>
+  <div class="body">
+    <h3 class="t-l">{esc(short_date)},<br>꼭 알아야 할<br><mark>{esc(s["label"].replace(" 뉴스", ""))} 뉴스 {len(items)}가지</mark></h3>
+    <ol class="toc">{lis}</ol>
+    <p class="next">넘겨서 확인하기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>{BRAND}</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
+</article>''')
+        for i, it in enumerate(items, 2):
+            label, rest = split_title(it["title"])
+            pill = f"{s['label']} · {label}" if label else s["label"]
+            meta = " · ".join(x for x in (it["source"], ago(it["when"], now)) if x)
+            last = i == total
+            nxt = "다음 분야 보기" if last else "다음 뉴스"
+            cards.append(f'''<a class="card" href="{esc(it["link"])}" target="_blank" rel="noopener">
+  <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
+  <div class="body">
+    <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
+    <p class="meta">{esc(meta)}</p>
+    <p class="next">기사 원문 보기 <b>→</b></p>
+  </div>
+  <div class="foot"><span><b>{BRAND}</b> · {esc(s["label"])} {i - 1}</span><span>출처 {esc(it["source"] or "언론사")}</span></div>
+</a>''')
+        blocks.append(f'''<section id="{s["key"]}">
+  <h2>{esc(s["label"])}</h2>
   <div class="deck">{"".join(cards)}</div>
-</section>'''
-        )
-    total = sum(len(s["items"]) for s in sections)
-    body = "\n".join(blocks) if blocks else '<p class="empty">오늘은 뉴스를 불러오지 못했어요. 잠시 후 다시 확인해 주세요.</p>'
+</section>''')
+    total_n = sum(len(s["items"]) for s in sections)
+    body = "\n".join(blocks)
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 카드뉴스 · {esc(date_label)}</title>
-<meta name="description" content="매일 아침 7시에 정리되는 오늘의 주요 뉴스 카드">
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<meta name="description" content="매일 아침 7시에 정리되는 오늘의 주요 뉴스 카드뉴스">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{{--bg:#f4f5f7;--fg:#111827;--muted:#6b7280;--card:#fff;--line:#e5e7eb}}
-@media (prefers-color-scheme:dark){{:root{{--bg:#0f1115;--fg:#f3f4f6;--muted:#9ca3af;--card:#1a1d24;--line:#2a2f3a}}}}
+:root{{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}}
 *{{box-sizing:border-box}}
-body{{margin:0;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}}
-header{{padding:40px 20px 16px;max-width:1100px;margin:0 auto}}
-.eyebrow{{font-size:14px;color:var(--muted);font-weight:600;letter-spacing:.02em}}
-h1{{font-size:clamp(28px,5vw,40px);margin:6px 0 4px;letter-spacing:-.02em}}
-.sub{{color:var(--muted);font-size:14px;margin:0}}
-nav{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}}
-nav .in{{max-width:1100px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}}
-nav a{{flex:none;text-decoration:none;color:var(--fg);font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line)}}
-nav a:hover{{border-color:var(--c);color:var(--c)}}
-main{{max-width:1100px;margin:0 auto;padding:8px 0 40px}}
-section{{padding:20px 0 4px;scroll-margin-top:60px}}
-h2{{font-size:20px;margin:0 20px 12px;display:flex;align-items:center;gap:8px}}
-h2 span{{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 15%,transparent)}}
-.deck{{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 16px;scrollbar-width:thin}}
-.card{{flex:none;width:min(78vw,280px);aspect-ratio:4/5;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:20px;border-radius:20px;text-decoration:none;color:#fff;background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));box-shadow:0 6px 18px -8px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .15s}}
-.card:hover{{transform:translateY(-3px)}}
-.card-top{{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}}
-.tag{{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px}}
-.num{{font-size:28px;font-weight:800;opacity:.35}}
-.card h3{{font-size:21px;line-height:1.4;margin:0;font-weight:700;letter-spacing:-.01em;word-break:keep-all;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}}
-.card-bottom{{display:flex;justify-content:space-between;font-size:13px;opacity:.85;border-top:1px solid rgba(255,255,255,.25);padding-top:12px}}
-.empty{{padding:40px 20px;color:var(--muted)}}
-footer{{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:12px;line-height:1.6}}
+body{{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}}
+header{{max-width:1180px;margin:0 auto;padding:44px 24px 12px}}
+header .pill{{font-size:13px}}
+h1{{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}}
+header p{{margin:0;color:var(--muted);font-size:15px}}
+nav{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(8px)}}
+nav .in{{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}}
+nav a{{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}}
+nav a:hover{{background:var(--ink);color:var(--card)}}
+main{{max-width:1180px;margin:0 auto;padding-bottom:32px}}
+section{{padding:26px 0 0;scroll-margin-top:64px}}
+h2{{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 24px 14px}}
+.deck{{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 22px;scrollbar-width:thin}}
+.card{{flex:none;width:min(86vw,380px);aspect-ratio:4/5;scroll-snap-align:start;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:30px 30px 22px;container-type:inline-size;transition:transform .15s,box-shadow .15s}}
+a.card:hover{{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}}
+.top{{display:flex;justify-content:space-between;align-items:center}}
+.pill{{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.cnt{{font-size:13px;font-weight:600;color:var(--muted)}}
+.body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}}
+h3{{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}}
+.t-xl{{font-size:clamp(28px,10cqi,38px)}}
+.t-l{{font-size:clamp(25px,8.6cqi,33px)}}
+.t-m{{font-size:clamp(22px,7.4cqi,28px)}}
+.t-s{{font-size:clamp(19px,6.2cqi,24px)}}
+mark{{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+.meta{{margin:0;color:var(--muted);font-size:15px}}
+.next{{margin:4px 0 0;font-weight:700;font-size:14px}}
+.next b{{color:var(--accent);margin-left:6px}}
+.toc{{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}}
+.toc li{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.foot{{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}}
+.foot span:last-child{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}}
+.foot b{{color:var(--ink)}}
+footer{{max-width:1180px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}}
 footer a{{color:inherit}}
 </style>
 </head>
 <body>
 <header>
-  <div class="eyebrow">☀️ 매일 아침 7시 업데이트</div>
+  <span class="pill">☀️ 매일 아침 7시 업데이트</span>
   <h1>오늘의 카드뉴스</h1>
-  <p class="sub">{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 뉴스 {total}건</p>
+  <p>{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 뉴스 {total_n}건 · 옆으로 넘겨 보세요</p>
 </header>
 <nav><div class="in">{nav}</div></nav>
 <main>
 {body}
 </main>
 <footer>
-  카드를 누르면 원문 기사로 이동해요. 옆으로 밀어서 더 볼 수 있어요.<br>
+  카드를 누르면 원문 기사로 이동해요.<br>
   출처: Google 뉴스 RSS · 각 기사의 저작권은 해당 언론사에 있습니다. · <a href="archive/">지난 카드뉴스</a>
 </footer>
 </body>
