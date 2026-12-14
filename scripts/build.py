@@ -255,7 +255,7 @@ def render(items, now):
     for i, it in enumerate(items, 2):
         label, rest = split_title(it["title"])
         pill = f"{it['cat']} · {label}" if label else it["cat"]
-        desc = short(it.get("desc") or "", 90)
+        desc = short(it.get("desc") or "", 130)
         when = ago(it["when"], now)
         meta = "연합뉴스" + (f" · {when}" if when else "")
         cards.append(f'''<article class="card">
@@ -263,9 +263,8 @@ def render(items, now):
   <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
   <div class="body">
     <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
-    {f'<p class="desc">{esc(desc)}</p>' if desc else ""}
-    <p class="meta">{esc(meta)}</p>
-    <a class="cta" href="{esc(it["link"])}" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a>
+    {f'<div class="sum"><span>요약</span><p>{esc(desc)}</p></div>' if desc else ""}
+    <div class="row"><a class="btn" href="{esc(it["link"])}" target="_blank" rel="noopener">기사 원문 보기 <i>↗</i></a><span class="meta">{esc(meta)}</span></div>
   </div>
   {foot("다음 · " + nexts[i - 1], i)}
 </article>''')
@@ -311,7 +310,7 @@ main{{flex:1}}
 .top{{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8cqi 8cqi 0}}
 .pill{{background:var(--red);color:#fff;font-weight:700;font-size:clamp(11px,3cqi,13px);padding:.5em 1.1em;border-radius:999px;box-shadow:0 0 0 2px var(--card),0 0 0 3px #e7a3a8;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .cnt{{font-size:clamp(11px,3cqi,13px);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}}
-.body{{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3.4cqi,15px);min-height:0;padding:0 8cqi}}
+.body{{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3.4cqi,15px);padding:5cqi 8cqi 6cqi}}
 .body.center{{align-items:center;text-align:center;justify-content:flex-start;padding-top:5cqi}}
 .seal{{display:inline-block;background:var(--red);color:#fff;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;font-size:clamp(13px,4cqi,17px);letter-spacing:.2em;padding:.35em .9em .35em 1.1em;border-radius:999px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #e7a3a8}}
 .eyebrow{{margin:0;font-size:clamp(10.5px,3.2cqi,13px);font-weight:700;letter-spacing:.22em;color:var(--red)}}
@@ -324,7 +323,16 @@ h3{{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.26;word-break:
 .t-s{{font-size:clamp(19px,6.7cqi,26px)}}
 mark{{color:var(--red);background:linear-gradient(transparent 60%,var(--hl) 60%,var(--hl) 94%,transparent 94%);padding:0 .05em;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 .desc{{margin:0;color:var(--muted);font-size:clamp(13px,3.7cqi,16px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
-.meta{{margin:0;color:var(--muted);font-size:clamp(12px,3.3cqi,14px)}}
+.meta{{margin:0;color:var(--muted);font-size:clamp(11.5px,3.2cqi,13.5px)}}
+.sum{{background:rgba(255,255,255,.78);border-left:3px solid var(--red);border-radius:0 10px 10px 0;padding:3.2cqi 4cqi;box-shadow:0 4px 14px -10px rgba(120,60,30,.35)}}
+.sum span{{display:block;font-size:clamp(10.5px,2.9cqi,12px);font-weight:800;letter-spacing:.08em;color:var(--red);margin-bottom:.35em}}
+.sum p{{margin:0;color:#4a3833;font-size:clamp(14px,4cqi,17px);line-height:1.68;letter-spacing:-.01em;word-break:keep-all;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}}
+.row{{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}}
+.btn{{display:inline-flex;align-items:center;min-height:42px;padding:0 1.15em;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:clamp(13.5px,3.7cqi,15.5px);text-decoration:none;box-shadow:0 0 0 2px var(--card),0 0 0 3px #e7a3a8,0 8px 16px -10px rgba(160,40,50,.6);transition:transform .15s,background .15s}}
+.btn:hover{{background:#b3343e;transform:translateY(-1px)}}
+.btn:focus-visible{{outline:3px solid var(--gold);outline-offset:3px}}
+.btn i{{font-style:normal;margin-left:.45em}}
+@container (max-width:400px){{.sum p{{-webkit-line-clamp:3;font-size:14.5px}}.t-l{{font-size:26px}}.t-m{{font-size:23px}}.t-s{{font-size:20px}}.btn{{min-height:40px}}}}
 .cta{{align-self:flex-start;margin-top:2px;font-size:clamp(13px,3.6cqi,15px);font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer;border-bottom:1.5px solid transparent}}
 .center .cta{{align-self:center}}
 .cta:hover{{border-color:var(--ink)}}
