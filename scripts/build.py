@@ -225,12 +225,16 @@ CLOUD = ('<svg class="cloud {cls}" viewBox="0 0 120 52" aria-hidden="true">'
          '<path class="s" d="M38 33q0-9 9-9q9 0 9 8q0 6-6 6q-5 0-5-5"/><path class="s" d="M70 33q0-8 8-8q8 0 8 7q0 5-5 5"/></svg>')
 
 
+SHEEP = '<svg class="sheep" viewBox="0 0 300 300" aria-hidden="true"><defs><filter id="fz" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter><radialGradient id="wl" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fde3e3"/><stop offset=".6" stop-color="#f7c6c8"/><stop offset="1" stop-color="#eeaab0"/></radialGradient><radialGradient id="fc" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fff8f3"/><stop offset="1" stop-color="#fbe4dc"/></radialGradient><linearGradient id="hn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a54a3c"/><stop offset="1" stop-color="#6e2a22"/></linearGradient><linearGradient id="pc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3430"/><stop offset="1" stop-color="#3f1d1a"/></linearGradient></defs><ellipse cx="150" cy="292" rx="88" ry="7" fill="#7a3a30" opacity=".12"/><g filter="url(#fz)" fill="url(#wl)"><circle cx="150" cy="222" r="70"/><circle cx="96" cy="236" r="40"/><circle cx="204" cy="236" r="40"/><circle cx="120" cy="270" r="26"/><circle cx="180" cy="270" r="26"/></g><g filter="url(#fz)" fill="url(#wl)"><circle cx="150" cy="78" r="44"/><circle cx="104" cy="96" r="36"/><circle cx="196" cy="96" r="36"/><circle cx="122" cy="58" r="28"/><circle cx="178" cy="58" r="28"/><circle cx="86" cy="134" r="30"/><circle cx="214" cy="134" r="30"/><circle cx="150" cy="112" r="40"/></g><g fill="none" stroke="url(#hn)" stroke-width="19" stroke-linecap="round"><path d="M112 86C72 64 38 92 46 128C53 158 92 160 96 134C99 116 78 112 74 126"/><path d="M188 86C228 64 262 92 254 128C247 158 208 160 204 134C201 116 222 112 226 126"/></g><g fill="none" stroke="#c0675a" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M58 106C66 96 78 92 90 94"/><path d="M242 106C234 96 222 92 210 94"/></g><ellipse cx="88" cy="168" rx="22" ry="12" transform="rotate(20 88 168)" fill="#fbe4dc"/><ellipse cx="90" cy="168" rx="13" ry="6" transform="rotate(20 90 168)" fill="#f6b6b8"/><ellipse cx="212" cy="168" rx="22" ry="12" transform="rotate(-20 212 168)" fill="#fbe4dc"/><ellipse cx="210" cy="168" rx="13" ry="6" transform="rotate(-20 210 168)" fill="#f6b6b8"/><ellipse cx="150" cy="160" rx="54" ry="46" fill="url(#fc)"/><g filter="url(#fz)" fill="url(#wl)"><circle cx="128" cy="118" r="16"/><circle cx="150" cy="112" r="18"/><circle cx="172" cy="118" r="16"/></g><ellipse cx="128" cy="157" rx="7.5" ry="8.5" fill="#1f1514"/><ellipse cx="172" cy="157" rx="7.5" ry="8.5" fill="#1f1514"/><circle cx="130.5" cy="154" r="2.6" fill="#fff"/><circle cx="174.5" cy="154" r="2.6" fill="#fff"/><ellipse cx="114" cy="176" rx="11" ry="6.5" fill="#f59aa3" opacity=".55"/><ellipse cx="186" cy="176" rx="11" ry="6.5" fill="#f59aa3" opacity=".55"/><path d="M144 174q6 3 6 -3q0 6 6 3" fill="none" stroke="#d9535e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 168v3" stroke="#d9535e" stroke-width="2.4" stroke-linecap="round"/><path d="M114 222C104 262 124 284 150 284C176 284 196 262 186 222C178 210 164 206 150 207C136 206 122 210 114 222Z" fill="url(#pc)"/><path d="M118 214C130 200 142 212 150 204C158 212 170 200 182 214C170 222 130 222 118 214Z" fill="#7d3d37"/><path d="M124 216C140 224 160 224 176 216" fill="none" stroke="#e48a92" stroke-width="5" stroke-linecap="round"/><path d="M150 218c-14-12-26-4-16 4c6 4 12 0 16-4zM150 218c14-12 26-4 16 4c-6 4-12 0-16-4z" fill="#ef9aa2"/><circle cx="150" cy="218" r="4.5" fill="#d9707b"/><path d="M146 222L132 250M154 222L168 250" stroke="#ef9aa2" stroke-width="3" stroke-linecap="round"/><path d="M126 250h12l2 16h-16z" fill="#ef9aa2"/><path d="M162 250h12l2 16h-16z" fill="#ef9aa2"/><path d="M150 236c5-6 13-3 11 4c7 2 6 11-1 11c1 7-7 10-10 4c-3 6-11 3-10-4c-7 0-8-9-1-11c-2-7 6-10 11-4z" fill="none" stroke="#ef9aa2" stroke-width="2.4"/><g filter="url(#fz)" fill="url(#wl)"><circle cx="112" cy="238" r="20"/><circle cx="188" cy="238" r="20"/></g></svg>'
+
+
 def ganji(year):
     return STEMS[(year - 4) % 10] + BRANCHES[(year - 4) % 12] + "年"
 
 
 def deco():
-    return CLOUD.format(cls="c1") + CLOUD.format(cls="c2") + '<div class="hills"><i></i><i></i><b></b></div>'
+    return ('<div class="art">' + CLOUD.format(cls="c1") + CLOUD.format(cls="c2")
+            + '<div class="hills"><i></i><i></i></div>' + SHEEP + '</div>')
 
 
 def render(items, now):
@@ -250,12 +254,11 @@ def render(items, now):
     more = f'<p class="more">+ {len(items) - 4}개 더</p>' if len(items) > 4 else ""
     cards = [f'''<article class="card cover">
   {deco()}
-  <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / {total}</span></div>
+  <div class="top"><span class="cnt">연합뉴스 주요뉴스</span><span class="cnt">1 / {total}</span></div>
   <div class="body center">
     <span class="seal">{" ".join(ganji(now.year))}</span>
-    <p class="eyebrow">GOOD MORNING · {esc(eyebrow)}</p>
-    <h3 class="title">오늘의 뉴스<br><span class="sub">꼭 알아야 할 {len(items)}가지</span></h3>
-    <div class="tocbox"><ol class="toc">{lis}</ol>{more}</div>
+    <p class="eyebrow">GOOD MORNING</p>
+    <h3 class="title">{now.month}월 {now.day}일<span class="sub">오늘의 뉴스 {len(items)}</span></h3>
   </div>
   {foot("첫 번째 뉴스", 1)}
 </article>''']
@@ -266,7 +269,6 @@ def render(items, now):
         when = ago(it["when"], now)
         meta = "연합뉴스" + (f" · {when}" if when else "")
         cards.append(f'''<article class="card">
-  {CLOUD.format(cls="corner")}
   <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
   <div class="body">
     <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
@@ -281,8 +283,7 @@ def render(items, now):
   <div class="body center">
     <span class="seal">{" ".join(ganji(now.year))}</span>
     <p class="eyebrow">SEE YOU TOMORROW</p>
-    <h3 class="title">내일 아침<br><span class="sub">8시 30분에 또 만나요</span></h3>
-    <p class="desc">매일 아침 연합뉴스 주요 뉴스 {len(items)}개를 카드뉴스로 정리해 드려요.</p>
+    <h3 class="title">내일 또 만나요<span class="sub">매일 아침 8시 30분</span></h3>
     <div class="ends"><span class="cta" data-go="0">처음으로 <i>↺</i></span><a class="cta ghost" href="archive/">지난 카드뉴스 <i>→</i></a></div>
   </div>
   <div class="foot"><span><b>{BRAND}</b></span><span>{esc(date_label)}</span></div>
@@ -313,17 +314,17 @@ main{{flex:1}}
 .deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:4px;box-shadow:0 24px 48px -26px rgba(80,30,25,.5);cursor:grab}}
 .deck.drag{{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}}
 .deck::-webkit-scrollbar{{display:none}}
-.card{{position:relative;overflow:hidden;flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;container-type:inline-size;user-select:none;background-color:var(--card);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 20% 10%,#fffdf8,transparent 60%)}}
+.card{{position:relative;overflow:hidden;flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;container-type:inline-size;user-select:none;background:linear-gradient(180deg,#fbf9f5,#f6f1e9)}}
 .top{{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:8cqi 8cqi 0}}
 .pill{{background:var(--red);color:#fff;font-weight:700;font-size:clamp(11px,3cqi,13px);padding:.5em 1.1em;border-radius:999px;box-shadow:0 0 0 2px var(--card),0 0 0 3px #e7a3a8;max-width:70%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .cnt{{font-size:clamp(11px,3cqi,13px);font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}}
 .body{{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,3.4cqi,15px);padding:5cqi 8cqi 6cqi}}
-.body.center{{align-items:center;text-align:center;justify-content:flex-start;padding-top:5cqi}}
+.body.center{{align-items:center;text-align:center;justify-content:flex-start;padding-top:3cqi;gap:2.6cqi;flex:0 0 auto}}
 .seal{{display:inline-block;background:var(--red);color:#fff;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;font-size:clamp(13px,4cqi,17px);letter-spacing:.2em;padding:.35em .9em .35em 1.1em;border-radius:999px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px #e7a3a8}}
 .eyebrow{{margin:0;font-size:clamp(10.5px,3.2cqi,13px);font-weight:700;letter-spacing:.22em;color:var(--red)}}
 h3{{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.26;word-break:keep-all;overflow-wrap:anywhere;color:var(--ink)}}
-.title{{font-weight:900;font-size:clamp(34px,12.5cqi,52px);line-height:1.12;background:linear-gradient(180deg,#6b2e2c,#2f1d1b);-webkit-background-clip:text;background-clip:text;color:transparent}}
-.title .sub{{display:block;margin-top:.35em;font-size:.52em;font-weight:800;letter-spacing:-.03em}}
+.title{{font-weight:900;font-size:15cqi;line-height:1.05;letter-spacing:-.05em;background:linear-gradient(180deg,#6b2e2c,#2f1d1b);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.title .sub{{display:block;margin-top:.32em;font-size:.5em;font-weight:800;letter-spacing:-.03em}}
 .t-xl{{font-size:clamp(28px,10.2cqi,41px)}}
 .t-l{{font-size:clamp(25px,8.9cqi,36px)}}
 .t-m{{font-size:clamp(22px,7.7cqi,31px)}}
@@ -357,12 +358,17 @@ mark{{color:var(--red);background:linear-gradient(transparent 60%,var(--hl) 60%,
 .foot b{{color:#fff;letter-spacing:.02em}}
 .go{{color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}}
 .go i{{color:#fff}}
+.art{{position:absolute;inset:auto 0 0 0;height:66cqi;z-index:1;pointer-events:none}}
+.sheep{{position:absolute;left:50%;bottom:9.5cqi;width:52cqi;translate:-50% 0;z-index:3;filter:drop-shadow(0 6px 10px rgba(120,50,40,.15))}}
+.end .sheep{{width:42cqi}}
+.end .title{{font-size:11.5cqi}}
+.end .ends{{position:relative;z-index:4}}
 .cloud{{position:absolute;z-index:1;fill:#fbf6ea;stroke:var(--gold);stroke-width:1.6;stroke-linejoin:round;filter:drop-shadow(0 3px 4px rgba(120,80,30,.15))}}
 .cloud .s{{fill:none;stroke-linecap:round}}
-.cloud.c1{{width:30cqi;left:-6cqi;top:52%}}
-.cloud.c2{{width:24cqi;right:-5cqi;top:60%;transform:scaleX(-1)}}
+.cloud.c1{{width:28cqi;left:-5cqi;top:4cqi}}
+.cloud.c2{{width:24cqi;right:-4cqi;top:12cqi;transform:scaleX(-1)}}
 .cloud.corner{{width:22cqi;right:-4cqi;top:17cqi;opacity:.75}}
-.hills{{position:absolute;z-index:1;left:0;right:0;bottom:9cqi;height:20cqi;pointer-events:none}}
+.hills{{position:absolute;z-index:2;left:0;right:0;bottom:10cqi;height:20cqi;pointer-events:none}}
 .hills i{{position:absolute;bottom:0;width:56cqi;height:19cqi;border-radius:50% 50% 0 0/100% 100% 0 0;opacity:.95;background-color:var(--red);background-image:radial-gradient(circle at 100% 150%,var(--red) 24%,var(--pink) 24% 28%,var(--red) 28% 36%,var(--pink) 36% 40%,transparent 40%),radial-gradient(circle at 0 150%,var(--red) 24%,var(--pink) 24% 28%,var(--red) 28% 36%,var(--pink) 36% 40%,transparent 40%),radial-gradient(circle at 50% 100%,var(--pink) 10%,var(--red) 10% 23%,var(--pink) 23% 30%,var(--red) 30% 43%,var(--pink) 43% 50%,var(--red) 50% 63%,var(--pink) 63% 71%,transparent 71%),radial-gradient(circle at 100% 50%,var(--pink) 5%,var(--red) 5% 15%,var(--pink) 15% 20%,var(--red) 20% 29%,var(--pink) 29% 34%,var(--red) 34% 44%,var(--pink) 44% 49%,transparent 49%),radial-gradient(circle at 0 50%,var(--pink) 5%,var(--red) 5% 15%,var(--pink) 15% 20%,var(--red) 20% 29%,var(--pink) 29% 34%,var(--red) 34% 44%,var(--pink) 44% 49%,transparent 49%);background-size:12cqi 6cqi}}
 .hills i:first-child{{left:-14cqi}}
 .hills i:nth-child(2){{right:-14cqi;height:15cqi}}
