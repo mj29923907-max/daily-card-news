@@ -2,7 +2,7 @@ name: 매일 아침 카드뉴스 갱신
 
 on:
   schedule:
-    - cron: "0 22 * * *"   # 매일 07:00 KST (22:00 UTC)
+    - cron: "30 23 * * *"  # 매일 08:30 KST (23:30 UTC)
   workflow_dispatch:
   push:
     branches: [main]

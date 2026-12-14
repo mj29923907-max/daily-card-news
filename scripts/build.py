@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch today's major Korean news from free RSS feeds and build a card-news HTML page.
+"""매일 아침 연합뉴스 주요 뉴스 12개를 카드뉴스 HTML로 만든다.
 
-Standard library only. Output: docs/index.html (+ docs/archive/YYYY-MM-DD.html).
+표준 라이브러리만 사용. 결과: docs/index.html (+ docs/archive/YYYY-MM-DD.html).
+선정 방식: Google 뉴스 '주요 뉴스'에 오른 연합뉴스 기사를 먼저 고르고,
+모자라면 연합뉴스 분야별 RSS의 최신 기사로 분야를 고르게 채운다.
 """
 import datetime as dt
 import email.utils
@@ -10,25 +12,32 @@ import json
 import os
 import re
 import sys
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
 KST = dt.timezone(dt.timedelta(hours=9))
-GN = "https://news.google.com/rss{path}?hl=ko&gl=KR&ceid=KR:ko"
+TOTAL = 12
+SOURCE_NAME = "연합뉴스"
+YNA = "https://www.yna.co.kr/rss/{}.xml"
+GN_TOP = "https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko"
+GN_TOPIC = "https://news.google.com/rss/headlines/section/topic/{}?hl=ko&gl=KR&ceid=KR:ko"
+GN_SEARCH = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+    {"q": "site:yna.co.kr when:1d", "hl": "ko", "gl": "KR", "ceid": "KR:ko"})
 
+# (분야, 연합뉴스 RSS, 같은 분야의 Google 뉴스 토픽)
 CATEGORIES = [
-    # (key, label, emoji, color, url)
-    ("top", "주요 뉴스", "📰", "#2563eb", GN.format(path="")),
-    ("nation", "사회", "🏙️", "#0d9488", GN.format(path="/headlines/section/topic/NATION")),
-    ("business", "경제", "💹", "#16a34a", GN.format(path="/headlines/section/topic/BUSINESS")),
-    ("world", "국제", "🌏", "#7c3aed", GN.format(path="/headlines/section/topic/WORLD")),
-    ("tech", "IT·과학", "💡", "#ea580c", GN.format(path="/headlines/section/topic/TECHNOLOGY")),
-    ("ent", "연예·문화", "🎬", "#db2777", GN.format(path="/headlines/section/topic/ENTERTAINMENT")),
-    ("sports", "스포츠", "⚽", "#dc2626", GN.format(path="/headlines/section/topic/SPORTS")),
+    ("정치", "politics", "NATION"),
+    ("경제", "economy", "BUSINESS"),
+    ("사회", "society", "NATION"),
+    ("국제", "international", "WORLD"),
+    ("산업·IT", "industry", "TECHNOLOGY"),
+    ("문화", "culture", "ENTERTAINMENT"),
+    ("스포츠", "sports", "SPORTS"),
 ]
-PER_CATEGORY = 6
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs")
+LOG = {}
 
 
 def fetch(url):
@@ -48,11 +57,13 @@ def parse(xml_bytes):
     for it in root.iter("item"):
         title = clean(it.findtext("title"))
         source = clean(it.findtext("source"))
-        # Google News titles end with " - 언론사"
         if source and title.endswith(" - " + source):
             title = title[: -len(" - " + source)].strip()
-        elif not source and " - " in title:
+        elif not source and re.search(r" - \S+$", title):
             title, source = title.rsplit(" - ", 1)
+        desc = clean(it.findtext("description"))
+        if desc.startswith(title[:15]) or "news.google.com" in (it.findtext("link") or ""):
+            desc = ""  # Google 뉴스 설명은 제목 반복이라 버림
         pub = it.findtext("pubDate")
         when = None
         if pub:
@@ -62,30 +73,71 @@ def parse(xml_bytes):
                 pass
         link = (it.findtext("link") or "").strip()
         if title and link.startswith("http"):
-            items.append({"title": title, "source": source, "link": link, "when": when})
+            items.append({"title": title, "source": source, "link": link, "when": when, "desc": desc})
     return items
 
 
-def collect(fetcher=fetch):
-    seen, result = set(), []
-    for key, label, emoji, color, url in CATEGORIES:
-        try:
-            items = parse(fetcher(url))
-        except Exception as e:  # keep going if one feed fails
-            print(f"[warn] {label}: {e}", file=sys.stderr)
-            items = []
-        picked = []
-        for it in items:
-            k = re.sub(r"\W", "", it["title"])[:40]
-            if k in seen:
-                continue
-            seen.add(k)
-            picked.append(it)
-            if len(picked) >= PER_CATEGORY:
-                break
-        if picked:
-            result.append({"key": key, "label": label, "emoji": emoji, "color": color, "items": picked})
-    return result
+def safe(fetcher, url, name):
+    try:
+        items = parse(fetcher(url))
+    except Exception as e:  # 하나 실패해도 계속
+        print(f"[warn] {name}: {e}", file=sys.stderr)
+        items = []
+    LOG[name] = len(items)
+    return items
+
+
+def is_yna(it):
+    return "yna.co.kr" in it["link"] or it["source"] in ("연합뉴스", "Yonhap News Agency")
+
+
+def key_of(title):
+    return re.sub(r"\W", "", split_title(title)[1])[:30]
+
+
+def collect(fetcher=fetch, now=None):
+    now = now or dt.datetime.now(KST)
+    fresh = lambda it: not it["when"] or now - it["when"] < dt.timedelta(hours=30)
+    seen, picked = set(), []
+
+    def take(it, cat):
+        k = key_of(it["title"])
+        if k in seen or not fresh(it) or len(picked) >= TOTAL:
+            return False
+        seen.add(k)
+        picked.append(dict(it, cat=cat, source=SOURCE_NAME))
+        return True
+
+    # 1) Google 뉴스 주요 뉴스 / 분야 헤드라인에 오른 연합뉴스 기사 (= 오늘 주요 뉴스)
+    major = [it for it in safe(fetcher, GN_TOP, "gn:top") if is_yna(it)]
+    topic_major = {}
+    for cat, _, topic in CATEGORIES:
+        topic_major[cat] = [it for it in safe(fetcher, GN_TOPIC.format(topic), f"gn:{topic}") if is_yna(it)]
+    # 연합뉴스 분야별 RSS
+    yna = {cat: safe(fetcher, YNA.format(slug), f"yna:{slug}") for cat, slug, _ in CATEGORIES}
+
+    def guess_cat(it):
+        k = key_of(it["title"])
+        for cat in yna:
+            if any(key_of(x["title"]) == k for x in yna[cat] + topic_major[cat]):
+                return cat
+        return "종합"
+
+    for it in major[:6]:
+        take(it, guess_cat(it))
+    # 2) 분야별로 돌아가며 채움: 분야 헤드라인 연합 기사 → 연합뉴스 RSS 최신 기사
+    pools = {cat: topic_major[cat] + yna[cat] for cat, _, _ in CATEGORIES}
+    while len(picked) < TOTAL and any(pools.values()):
+        for cat, _, _ in CATEGORIES:
+            while pools[cat]:
+                if take(pools[cat].pop(0), cat):
+                    break
+    # 3) 그래도 모자라면 Google 뉴스 연합뉴스 검색
+    if len(picked) < TOTAL:
+        for it in safe(fetcher, GN_SEARCH, "gn:search"):
+            if is_yna(it):
+                take(it, guess_cat(it))
+    return picked
 
 
 def ago(when, now):
@@ -146,109 +198,96 @@ def title_size(text):
     return "s"
 
 
-def render(sections, now):
+
+def render(items, now):
     esc = html.escape
     date_label = f"{now.year}년 {now.month}월 {now.day}일 ({WEEKDAYS[now.weekday()]})"
     short_date = f"{now.month}월 {now.day}일 {WEEKDAYS[now.weekday()]}요일"
-    nav = "".join(f'<a href="#{s["key"]}">{esc(s["label"])}</a>' for s in sections)
-    blocks = []
-    for s in sections:
-        items = s["items"]
-        total = len(items) + 1
-        cards = []
-        # cover card
-        lis = "".join(f"<li>{esc(split_title(it['title'])[1])}</li>" for it in items[:4])
-        cards.append(f'''<article class="card cover">
-  <div class="top"><span class="pill">오늘의 {esc(s["label"])}</span><span class="cnt">1 / {total}</span></div>
+    total = len(items) + 1
+    lis = "".join(f"<li><b>{esc(it['cat'])}</b> {esc(split_title(it['title'])[1])}</li>" for it in items[:6])
+    if len(items) > 6:
+        lis += f'<li class="more">외 {len(items) - 6}개 뉴스</li>'
+    cards = [f'''<article class="card cover">
+  <div class="top"><span class="pill">연합뉴스 주요뉴스</span><span class="cnt">1 / {total}</span></div>
   <div class="body">
-    <h3 class="t-l">{esc(short_date)},<br>꼭 알아야 할<br><mark>{esc(s["label"].replace(" 뉴스", ""))} 뉴스 {len(items)}가지</mark></h3>
+    <h3 class="t-l">{esc(short_date)},<br>오늘 꼭 알아야 할<br><mark>주요 뉴스 {len(items)}가지</mark></h3>
     <ol class="toc">{lis}</ol>
     <p class="next">넘겨서 확인하기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>{BRAND}</b> · 매일 아침 7시</span><span>출처 Google 뉴스</span></div>
-</article>''')
-        for i, it in enumerate(items, 2):
-            label, rest = split_title(it["title"])
-            pill = f"{s['label']} · {label}" if label else s["label"]
-            meta = " · ".join(x for x in (it["source"], ago(it["when"], now)) if x)
-            last = i == total
-            nxt = "다음 분야 보기" if last else "다음 뉴스"
-            cards.append(f'''<a class="card" href="{esc(it["link"])}" target="_blank" rel="noopener">
+  <div class="foot"><span><b>{BRAND}</b> · 매일 아침 8시 30분</span><span>출처 연합뉴스</span></div>
+</article>''']
+    for i, it in enumerate(items, 2):
+        label, rest = split_title(it["title"])
+        pill = f"{it['cat']} · {label}" if label else it["cat"]
+        desc = it.get("desc") or ""
+        if len(desc) > 95:
+            desc = desc[:95].rsplit(" ", 1)[0] + "…"
+        desc_html = f'<p class="desc">{esc(desc)}</p>' if desc else ""
+        when = ago(it["when"], now)
+        cards.append(f'''<a class="card" href="{esc(it["link"])}" target="_blank" rel="noopener">
   <div class="top"><span class="pill">{esc(pill)}</span><span class="cnt">{i} / {total}</span></div>
   <div class="body">
     <h3 class="t-{title_size(rest)}">{highlight(rest)}</h3>
-    <p class="meta">{esc(meta)}</p>
+    {desc_html}
     <p class="next">기사 원문 보기 <b>→</b></p>
   </div>
-  <div class="foot"><span><b>{BRAND}</b> · {esc(s["label"])} {i - 1}</span><span>출처 {esc(it["source"] or "언론사")}</span></div>
+  <div class="foot"><span><b>{BRAND}</b> · {esc(it["cat"])}{" · " + esc(when) if when else ""}</span><span>출처 연합뉴스</span></div>
 </a>''')
-        blocks.append(f'''<section id="{s["key"]}">
-  <h2>{esc(s["label"])}</h2>
-  <div class="deck">{"".join(cards)}</div>
-</section>''')
-    total_n = sum(len(s["items"]) for s in sections)
-    body = "\n".join(blocks)
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>오늘의 카드뉴스 · {esc(date_label)}</title>
-<meta name="description" content="매일 아침 7시에 정리되는 오늘의 주요 뉴스 카드뉴스">
+<meta name="description" content="매일 아침 8시 30분, 연합뉴스 주요 뉴스 12개를 카드뉴스로">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
 :root{{--page:#efece6;--card:#fdf6e6;--ink:#151515;--muted:#5f5a52;--accent:#f4511e;--hl:#ffe45c}}
 *{{box-sizing:border-box}}
 body{{margin:0;background:var(--page);color:var(--ink);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-font-smoothing:antialiased}}
-header{{max-width:1180px;margin:0 auto;padding:44px 24px 12px}}
-header .pill{{font-size:13px}}
+header{{max-width:1240px;margin:0 auto;padding:44px 24px 8px}}
 h1{{font-size:clamp(30px,5vw,44px);font-weight:800;letter-spacing:-.03em;margin:14px 0 6px}}
 header p{{margin:0;color:var(--muted);font-size:15px}}
-nav{{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--page) 90%,transparent);backdrop-filter:blur(8px)}}
-nav .in{{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}}
-nav a{{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}}
-nav a:hover{{background:var(--ink);color:var(--card)}}
-main{{max-width:1180px;margin:0 auto;padding-bottom:32px}}
-section{{padding:26px 0 0;scroll-margin-top:64px}}
-h2{{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 24px 14px}}
-.deck{{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 22px;scrollbar-width:thin}}
-.card{{flex:none;width:min(86vw,380px);aspect-ratio:4/5;scroll-snap-align:start;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:30px 30px 22px;container-type:inline-size;transition:transform .15s,box-shadow .15s}}
+main{{max-width:1240px;margin:0 auto;padding:18px 0 24px}}
+.deck{{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;padding:4px 24px 22px}}
+@media (max-width:700px){{.deck{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px}}.card{{flex:none;width:86vw}}}}
+.card{{aspect-ratio:4/5;scroll-snap-align:center;background:var(--card);color:var(--ink);text-decoration:none;display:flex;flex-direction:column;padding:28px 28px 20px;container-type:inline-size;transition:transform .15s,box-shadow .15s}}
 a.card:hover{{transform:translateY(-3px);box-shadow:0 10px 24px -14px rgba(0,0,0,.35)}}
 .top{{display:flex;justify-content:space-between;align-items:center}}
 .pill{{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:12px;padding:6px 12px;border-radius:999px;max-width:75%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .cnt{{font-size:13px;font-weight:600;color:var(--muted)}}
-.body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:0}}
+.body{{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;min-height:0}}
 h3{{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}}
-.t-xl{{font-size:clamp(28px,10cqi,38px)}}
-.t-l{{font-size:clamp(25px,8.6cqi,33px)}}
-.t-m{{font-size:clamp(22px,7.4cqi,28px)}}
-.t-s{{font-size:clamp(19px,6.2cqi,24px)}}
+.t-xl{{font-size:clamp(28px,10.5cqi,38px)}}
+.t-l{{font-size:clamp(25px,9cqi,33px)}}
+.t-m{{font-size:clamp(22px,7.8cqi,28px)}}
+.t-s{{font-size:clamp(19px,6.6cqi,24px)}}
 mark{{background:linear-gradient(transparent 52%,var(--hl) 52%,var(--hl) 92%,transparent 92%);color:inherit;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
-.meta{{margin:0;color:var(--muted);font-size:15px}}
-.next{{margin:4px 0 0;font-weight:700;font-size:14px}}
+.desc{{margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+.next{{margin:2px 0 0;font-weight:700;font-size:14px}}
 .next b{{color:var(--accent);margin-left:6px}}
-.toc{{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.6}}
+.toc{{margin:0;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.55}}
 .toc li{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.toc .more{{list-style:none;margin-left:-20px}}
+.toc b{{color:var(--ink);margin-right:3px}}
 .foot{{border-top:1.5px solid var(--ink);padding-top:12px;display:flex;justify-content:space-between;gap:10px;font-size:11.5px;color:var(--muted)}}
-.foot span:last-child{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}}
 .foot b{{color:var(--ink)}}
-footer{{max-width:1180px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}}
+footer{{max-width:1240px;margin:0 auto;padding:8px 24px 48px;color:var(--muted);font-size:12.5px;line-height:1.7}}
 footer a{{color:inherit}}
 </style>
 </head>
 <body>
 <header>
-  <span class="pill">☀️ 매일 아침 7시 업데이트</span>
+  <span class="pill">☀️ 매일 아침 8시 30분 업데이트</span>
   <h1>오늘의 카드뉴스</h1>
-  <p>{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 뉴스 {total_n}건 · 옆으로 넘겨 보세요</p>
+  <p>{esc(date_label)} · {now.strftime("%H:%M")} 기준 · 연합뉴스 주요 뉴스 {len(items)}개</p>
 </header>
-<nav><div class="in">{nav}</div></nav>
 <main>
-{body}
+<div class="deck">{"".join(cards)}</div>
 </main>
 <footer>
-  카드를 누르면 원문 기사로 이동해요.<br>
-  출처: Google 뉴스 RSS · 각 기사의 저작권은 해당 언론사에 있습니다. · <a href="archive/">지난 카드뉴스</a>
+  카드를 누르면 연합뉴스 원문 기사로 이동해요.<br>
+  출처: 연합뉴스 · 기사의 저작권은 연합뉴스에 있습니다. · <a href="archive/">지난 카드뉴스</a>
 </footer>
 </body>
 </html>
@@ -270,11 +309,12 @@ def write_archive_index():
 
 def main():
     now = dt.datetime.now(KST)
-    sections = collect()
-    if not sections:
+    items = collect(now=now)
+    print(json.dumps(LOG, ensure_ascii=False), file=sys.stderr)
+    if len(items) < 3:
         print("[error] no news fetched; keeping previous page", file=sys.stderr)
         sys.exit(1)
-    page = render(sections, now)
+    page = render(items, now)
     os.makedirs(os.path.join(OUT, "archive"), exist_ok=True)
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(page)
@@ -282,7 +322,9 @@ def main():
         f.write(page.replace('href="archive/"', 'href="./"'))
     write_archive_index()
     open(os.path.join(OUT, ".nojekyll"), "w").close()
-    print(json.dumps({s["label"]: len(s["items"]) for s in sections}, ensure_ascii=False))
+    with open(os.path.join(OUT, "feeds.json"), "w", encoding="utf-8") as f:
+        json.dump({"updated": now.isoformat(), "picked": len(items), "feeds": LOG}, f, ensure_ascii=False, indent=1)
+    print(f"picked {len(items)}")
 
 
 if __name__ == "__main__":
