@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-15T09:43:31.840543+09:00",
+ "updated": "2026-12-16T09:35:11.557394+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 38,
-  "gn:TECHNOLOGY": 62,
-  "gn:ENTERTAINMENT": 64,
-  "gn:SPORTS": 36,
+  "gn:WORLD": 31,
+  "gn:TECHNOLOGY": 54,
+  "gn:ENTERTAINMENT": 70,
+  "gn:SPORTS": 37,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "국방과학연구소(ADD)는 외부 통신망 없이 차량에서 자체적으로 양자암호키를 만들고 암호화된 데이터를 실시간으로…"
+  "yna_desc_sample": "국민의힘 장동혁 대표는 16일 더불어민주당 주도의 조희대 대법원장 탄핵소추와 관련, \"결국 이것이 정권…"
  }
 }
