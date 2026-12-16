@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-16T09:35:11.557394+09:00",
+ "updated": "2026-12-17T08:59:35.628129+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
-  "gn:NATION": 70,
+  "gn:NATION": 69,
   "gn:WORLD": 31,
-  "gn:TECHNOLOGY": 54,
+  "gn:TECHNOLOGY": 60,
   "gn:ENTERTAINMENT": 70,
-  "gn:SPORTS": 37,
+  "gn:SPORTS": 32,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "국민의힘 장동혁 대표는 16일 더불어민주당 주도의 조희대 대법원장 탄핵소추와 관련, \"결국 이것이 정권…"
+  "yna_desc_sample": "방위사업청은 민간 기술을 국방 분야에 활용하기 위한 '룬샷 경진대회'에서 포항공과대학교의 '군집 무인수상정 조…"
  }
 }
