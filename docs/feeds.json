@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-18T08:57:00.462212+09:00",
+ "updated": "2026-12-19T08:57:50.261096+09:00",
  "picked": 12,
  "feeds": {
-  "gn:top": 34,
+  "gn:top": 32,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 37,
-  "gn:TECHNOLOGY": 0,
-  "gn:ENTERTAINMENT": 0,
-  "gn:SPORTS": 38,
+  "gn:WORLD": 36,
+  "gn:TECHNOLOGY": 68,
+  "gn:ENTERTAINMENT": 70,
+  "gn:SPORTS": 33,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "▲ 주에콰도르대사 김건화 (서울=연합뉴스) (끝)"
+  "yna_desc_sample": ""
  }
 }
