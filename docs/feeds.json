@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-19T08:57:50.261096+09:00",
+ "updated": "2026-12-20T08:53:39.465338+09:00",
  "picked": 12,
  "feeds": {
-  "gn:top": 32,
+  "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 36,
-  "gn:TECHNOLOGY": 68,
-  "gn:ENTERTAINMENT": 70,
-  "gn:SPORTS": 33,
+  "gn:WORLD": 38,
+  "gn:TECHNOLOGY": 65,
+  "gn:ENTERTAINMENT": 63,
+  "gn:SPORTS": 34,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": ""
+  "yna_desc_sample": "이른바 '가스라이팅'(심리적 지배)을 당해 불리한 의사 표시를 한 경우 되돌릴 수 있도록 정부가 민법 개정 작…"
  }
 }
