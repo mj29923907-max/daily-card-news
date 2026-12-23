@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-22T09:01:53.286256+09:00",
+ "updated": "2026-12-23T09:02:36.093211+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 0,
-  "gn:TECHNOLOGY": 68,
-  "gn:ENTERTAINMENT": 0,
-  "gn:SPORTS": 0,
+  "gn:WORLD": 35,
+  "gn:TECHNOLOGY": 60,
+  "gn:ENTERTAINMENT": 59,
+  "gn:SPORTS": 31,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "청와대는 22일 미국 측이 이번 한미정상회담 개최를 앞두고 주병기 공정거래위원장의 교체를 요구했다는 한 언론…"
+  "yna_desc_sample": "경남 사천시의회가 국내 의정연수 중 의회사무국 공무원에게 부적절한 신체 접촉을 한 더불어민주당 여지훈 시의원에…"
  }
 }
