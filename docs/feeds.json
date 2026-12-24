@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-23T09:02:36.093211+09:00",
+ "updated": "2026-12-24T09:02:37.843317+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 35,
-  "gn:TECHNOLOGY": 60,
-  "gn:ENTERTAINMENT": 59,
-  "gn:SPORTS": 31,
+  "gn:WORLD": 29,
+  "gn:TECHNOLOGY": 62,
+  "gn:ENTERTAINMENT": 70,
+  "gn:SPORTS": 34,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "경남 사천시의회가 국내 의정연수 중 의회사무국 공무원에게 부적절한 신체 접촉을 한 더불어민주당 여지훈 시의원에…"
+  "yna_desc_sample": "밤사이 전국 대학 곳곳에서 조희대 대법원장 탄핵소추를 규탄하는 결의안이 채택됐다."
  }
 }
