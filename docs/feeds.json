@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-24T09:02:37.843317+09:00",
+ "updated": "2026-12-25T09:02:18.474969+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 29,
-  "gn:TECHNOLOGY": 62,
-  "gn:ENTERTAINMENT": 70,
-  "gn:SPORTS": 34,
+  "gn:WORLD": 26,
+  "gn:TECHNOLOGY": 68,
+  "gn:ENTERTAINMENT": 56,
+  "gn:SPORTS": 35,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "밤사이 전국 대학 곳곳에서 조희대 대법원장 탄핵소추를 규탄하는 결의안이 채택됐다."
+  "yna_desc_sample": "국회의 조희대 대법원장 탄핵소추안 가결을 두고 부산지역 대학가에서도 학생총회를 열어 대응 방안을 논의하려는 움…"
  }
 }
