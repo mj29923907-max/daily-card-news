@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-26T08:59:00.574116+09:00",
+ "updated": "2026-12-27T08:57:30.433731+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 25,
-  "gn:TECHNOLOGY": 59,
-  "gn:ENTERTAINMENT": 59,
-  "gn:SPORTS": 31,
+  "gn:WORLD": 32,
+  "gn:TECHNOLOGY": 63,
+  "gn:ENTERTAINMENT": 69,
+  "gn:SPORTS": 29,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
   "yna:international": 120,
   "yna:industry": 120,
   "yna:culture": 120,
-  "yna:sports": 120,
-  "yna_desc_sample": "옹벽 붕괴와 토사 유실로 안전성 문제가 제기된 인천시 강화군 해누리공원 보수공사가 장기화하고 있다."
+  "yna:sports": 94,
+  "yna_desc_sample": "밤사이 전국 대학 곳곳에서 조희대 대법원장 탄핵소추를 규탄하는 결의안이 채택됐다. 이에 따라 규탄안을 학생들…"
  }
 }
