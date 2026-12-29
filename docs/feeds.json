@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-28T08:59:18.201164+09:00",
+ "updated": "2026-12-29T09:06:41.700056+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 23,
-  "gn:TECHNOLOGY": 70,
-  "gn:ENTERTAINMENT": 67,
-  "gn:SPORTS": 23,
+  "gn:WORLD": 27,
+  "gn:TECHNOLOGY": 61,
+  "gn:ENTERTAINMENT": 70,
+  "gn:SPORTS": 32,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
-  "yna:international": 120,
+  "yna:international": 0,
   "yna:industry": 120,
   "yna:culture": 120,
-  "yna:sports": 94,
-  "yna_desc_sample": "방위사업청은 현대로템과 해병대용 K2 전차 양산 계약을 체결했다고 28일 밝혔다."
+  "yna:sports": 118,
+  "yna_desc_sample": "더불어민주당 김민석 대표는 29일 자당 주도로 처리된 조희대 대법원장 탄핵소추안과 관련, \"결과적으로 탄핵 결…"
  }
 }
