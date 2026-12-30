@@ -1,21 +1,21 @@
 {
- "updated": "2026-12-29T09:06:41.700056+09:00",
+ "updated": "2026-12-30T09:02:25.157986+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 27,
+  "gn:WORLD": 37,
   "gn:TECHNOLOGY": 61,
   "gn:ENTERTAINMENT": 70,
-  "gn:SPORTS": 32,
+  "gn:SPORTS": 33,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
-  "yna:international": 0,
+  "yna:international": 120,
   "yna:industry": 120,
   "yna:culture": 120,
-  "yna:sports": 118,
-  "yna_desc_sample": "더불어민주당 김민석 대표는 29일 자당 주도로 처리된 조희대 대법원장 탄핵소추안과 관련, \"결과적으로 탄핵 결…"
+  "yna:sports": 120,
+  "yna_desc_sample": "국가보훈부는 서울 용산구 효창공원을 2029년까지 국가가 직접 관리하는 '국립효창독립공원'으로 재조성하는 내용…"
  }
 }
