@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-30T09:02:25.157986+09:00",
+ "updated": "2026-12-31T09:00:23.752992+09:00",
  "picked": 12,
  "feeds": {
   "gn:top": 34,
   "gn:BUSINESS": 70,
   "gn:NATION": 70,
-  "gn:WORLD": 37,
-  "gn:TECHNOLOGY": 61,
-  "gn:ENTERTAINMENT": 70,
-  "gn:SPORTS": 33,
+  "gn:WORLD": 36,
+  "gn:TECHNOLOGY": 60,
+  "gn:ENTERTAINMENT": 67,
+  "gn:SPORTS": 30,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "국가보훈부는 서울 용산구 효창공원을 2029년까지 국가가 직접 관리하는 '국립효창독립공원'으로 재조성하는 내용…"
+  "yna_desc_sample": ""
  }
 }
