@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-31T09:00:23.752992+09:00",
+ "updated": "2027-01-01T09:00:24.942171+09:00",
  "picked": 12,
  "feeds": {
-  "gn:top": 34,
-  "gn:BUSINESS": 70,
-  "gn:NATION": 70,
-  "gn:WORLD": 36,
-  "gn:TECHNOLOGY": 60,
-  "gn:ENTERTAINMENT": 67,
-  "gn:SPORTS": 30,
+  "gn:top": 0,
+  "gn:BUSINESS": 0,
+  "gn:NATION": 0,
+  "gn:WORLD": 0,
+  "gn:TECHNOLOGY": 0,
+  "gn:ENTERTAINMENT": 0,
+  "gn:SPORTS": 0,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": ""
+  "yna_desc_sample": "이재명 대통령은 1일 국립서울현충원을 참배하는 것으로 2027년 새해 공식 일정을 시작했다."
  }
 }
