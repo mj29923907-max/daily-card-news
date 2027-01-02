@@ -1,14 +1,14 @@
 {
- "updated": "2027-01-01T09:00:24.942171+09:00",
+ "updated": "2027-01-02T09:00:23.153416+09:00",
  "picked": 12,
  "feeds": {
-  "gn:top": 0,
-  "gn:BUSINESS": 0,
-  "gn:NATION": 0,
-  "gn:WORLD": 0,
-  "gn:TECHNOLOGY": 0,
-  "gn:ENTERTAINMENT": 0,
-  "gn:SPORTS": 0,
+  "gn:top": 34,
+  "gn:BUSINESS": 70,
+  "gn:NATION": 70,
+  "gn:WORLD": 45,
+  "gn:TECHNOLOGY": 63,
+  "gn:ENTERTAINMENT": 55,
+  "gn:SPORTS": 30,
   "yna:politics": 120,
   "yna:economy": 120,
   "yna:society": 120,
@@ -16,6 +16,6 @@
   "yna:industry": 120,
   "yna:culture": 120,
   "yna:sports": 120,
-  "yna_desc_sample": "이재명 대통령은 1일 국립서울현충원을 참배하는 것으로 2027년 새해 공식 일정을 시작했다."
+  "yna_desc_sample": "약 30년간 현장 대원으로 활동하다 희소암인 골육종을 앓게 된 전직 소방관에게 보훈보상대상자 요건을 인정한 법…"
  }
 }
